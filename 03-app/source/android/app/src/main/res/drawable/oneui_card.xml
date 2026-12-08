@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI styled grouped settings card. Solid white shape tinted via android:backgroundTint
+     to the theme's ?attr_oneui_card so it works in both light and dark. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@android:color/white" />
+    <corners android:radius="26dp" />
+</shape>

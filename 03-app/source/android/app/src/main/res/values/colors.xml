@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="textColor">#242424</color>
+
+    <color name="green">#16c685</color>
+    <color name="red">#FB4141</color>
+    <color name="orange">#ff5c2f</color>
+    <color name="transparent">#00FFFFFF</color>
+
+    <!-- Match the Shahin site header exactly -->
+    <color name="header_light">#FAFAFA</color>
+    <color name="statusBarColor">#1F1F1F</color>
+    <color name="backgroundDark">#121212</color>
+
+    <color name="iconDark">#E9E9E9</color>
+    <color name="iconLight">#232323</color>
+
+    <!-- One UI styled settings surfaces -->
+    <color name="oneui_page_light">#F2F4F6</color>
+    <color name="oneui_card_light">#FFFFFF</color>
+    <color name="oneui_secondary_light">#8A8D93</color>
+    <color name="oneui_field_light">#F1F3F6</color>
+    <color name="oneui_page_dark">#000000</color>
+    <color name="oneui_card_dark">#1C1C1E</color>
+    <color name="oneui_secondary_dark">#9A9DA3</color>
+    <color name="oneui_field_dark">#2C2C2E</color>
+
+    <!-- Opaque base; the widget's opacity setting controls the alpha at render time -->
+    <color name="widget_background_dark">#FF1E1E1E</color>
+    <color name="widget_background_light">#FFF6F6F6</color>
+
+    <color name="active_top">#5be6b2</color>
+    <color name="active_bottom">#338d6c</color>
+
+    <color name="yesterday_top">#fdc488</color>
+    <color name="yesterday_bottom">#dd964b</color>
+
+    <color name="today_top">#80c4ff</color>
+    <color name="today_bottom">#39a3ff</color>
+
+    <color name="curv_gradient_start_light">#1F000000</color>
+    <color name="curv_gradient_end_light">#0A000000</color>
+    <color name="curv_gradient_stroke_light">#40000000</color>
+
+    <color name="curv_gradient_start_dark">#1FFFFFFF</color>
+    <color name="curv_gradient_end_dark">#0AFFFFFF</color>
+    <color name="curv_gradient_stroke_dark">#40FFFFFF</color>
+
+</resources>

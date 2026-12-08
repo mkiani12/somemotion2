@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">شاهین</string>
+
+    <string name="no_internet_desc">شما به اینترنت متصل نیستید.\nلطفاً اتصال اینترنت خود را بررسی کنید.</string>
+    <string name="no_internet_button">تلاش مجدد</string>
+
+    <string name="widget_setting">تنظیمات ویجت</string>
+    <string name="widget_not_set">ویجت هنوز تنظیم نشده است.</string>
+    <string name="widget_not_set_button">چگونه تنظیم کنم؟</string>
+    <string name="widget_choose_website">وب‌سایتی را برای نمایش در ویجت انتخاب کنید:</string>
+    <string name="widget_pick">ویجت موردنظر را برای تنظیم انتخاب کنید</string>
+    <string name="widget_unconfigured">تنظیم‌نشده</string>
+    <string name="widget_add">افزودن ویجت</string>
+    <string name="widget_add_desc">برای افزودن ویجت، روی صفحه اصلی گوشی خود لمس کنید و نگه دارید، گزینه «ویجت‌ها» را انتخاب کنید، سپس «شاهین» را در لیست پیدا کرده و ویجت را به صفحه اصلی بکشید.</string>
+    <string name="ok">باشه</string>
+
+    <!-- Widget status / hints -->
+    <string name="widget_status_updating">در حال بروزرسانی…</string>
+    <string name="widget_status_signed_out">برای ورود، برنامه را باز کنید</string>
+    <string name="widget_status_session_expired">نشست منقضی شد — برنامه را باز کنید</string>
+    <string name="widget_status_no_sites">هنوز وب‌سایتی اضافه نشده است</string>
+    <string name="widget_status_offline">اتصال اینترنت برقرار نیست</string>
+    <string name="widget_status_error">بارگیری داده‌ها ناموفق بود</string>
+    <string name="widget_status_updated">بروزرسانی در %1$s</string>
+
+    <!-- Widget body labels (localized per-widget at render time) -->
+    <string name="widget_realtime">لحظه‌ای</string>
+    <string name="widget_yesterday">دیروز</string>
+    <string name="widget_today">امروز</string>
+
+    <!-- Widget configuration -->
+    <string name="widget_preview">پیش‌نمایش</string>
+    <string name="widget_section_website">وب‌سایت</string>
+    <string name="widget_sites_empty">هنوز وب‌سایتی به این حساب متصل نشده است.</string>
+    <string name="widget_sites_error">دریافت فهرست وب‌سایت‌ها انجام نشد. اتصال را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="widget_theme">پوسته</string>
+    <string name="widget_language">زبان</string>
+    <string name="widget_opacity">میزان شفافیت پس‌زمینه</string>
+    <string name="system">پیش‌فرض سیستم</string>
+    <string name="light">روشن</string>
+    <string name="dark">تاریک</string>
+    <string name="persian">فارسی</string>
+    <string name="english">English</string>
+
+    <string name="intro_start_button">شروع کنید</string>
+    <string name="intro_skip_button">رد کنید</string>
+
+    <string name="intro_title_1">پایداریِ اطمینان‌بخش</string>
+    <string name="intro_title_2">داده‌های دقیق</string>
+    <string name="intro_title_3">پردازش‌های سریع</string>
+
+    <string name="intro_desc_1">با زیرساخت قدرتمند شاهین، در هرزمان به داده‌های خود دسترسی دارید و هیچ‌گاه از بینش‌های حیاتی در مورد عملکرد وب‌سایت تان جا نخواهید ماند</string>
+    <string name="intro_desc_2">تحلیل دقیق عملکرد، شناسایی مخاطبان و بهره‌گیری از داده‌های قابل اعتماد، به شما کمک می‌کند تا برای آینده کسب‌وکارتان تصمیم‌های آگاهانه و اثربخش اتخاذ کنید</string>
+    <string name="intro_desc_3">شاهین با ارائه سریع و دقیق اطلاعات کلیدی، فراید تصمیم‌گیری را برای شما ساده‌تر کرده و امکان بهینه سازی برنامه‌ها و استراتژی‌ها را فراهم می‌سازد</string>
+
+    <string name="webview_outdated_title">به‌روزرسانی WebView سیستم</string>
+    <string name="webview_outdated_desc">نسخه WebView سیستم دستگاه شما قدیمی است و شاهین به‌درستی اجرا نمی‌شود. لطفاً آن را از فروشگاه به‌روزرسانی کرده و دوباره برنامه را باز کنید.</string>
+    <string name="webview_outdated_update">به‌روزرسانی</string>
+    <string name="webview_outdated_later">بعداً</string>
+    <string name="billing_gateway_blocked">پرداخت در این نسخه از برنامه در دسترس نیست.</string>
+</resources>

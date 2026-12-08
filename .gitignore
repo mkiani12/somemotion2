@@ -1,0 +1,41 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+local.properties
+google-services.json
+
+# Build output
+node_modules/
+dist/
+out/
+build/
+.gradle/
+.gradle-docker/
+.android-docker/
+.kotlin/
+.idea/
+
+# Video / design deliverables (this repo is context, not the render output)
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4v
+*.aep
+*.prproj
+*.blend
+*.blend1
+*.psd
+*.ai
+*.fig
+*.sketch
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+*.log

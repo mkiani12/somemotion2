@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The real refresh cadence is ~5 min, driven by a self-chained WorkManager job
+  (MyWidgetProvider.scheduleNextRefresh). updatePeriodMillis is capped by the system at
+  30 min, so it's kept only as a coarse backstop that re-kicks the loop if it ever stops.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_setting"
+    android:configure="live.shahin.activity.WidgetSettingActivity"
+    android:widgetFeatures="reconfigurable"
+    android:initialLayout="@layout/widget_layout_light"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:maxResizeWidth="390dp"
+    android:maxResizeHeight="180dp"
+    android:previewImage="@drawable/widget_prev"
+    android:previewLayout="@layout/widget_layout_light"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Enforce HTTPS-only and trust only system CAs in release builds, so the session cookie
+  can't ride a cleartext connection and a user-installed (rogue) CA can't MITM it. Debug
+  builds additionally trust user CAs so the dev flavor can still be proxied (Charles/mitmproxy).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

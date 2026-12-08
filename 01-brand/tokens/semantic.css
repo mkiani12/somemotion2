@@ -1,0 +1,162 @@
+/* =============================================================================
+   SHAHIN DESIGN SYSTEM — SEMANTIC TOKENS (Tier 2)
+   Meaning + theme-aware. THIS is the layer components consume.
+   References primitive.css only. Light is default; dark via [data-theme="dark"]
+   and system preference. Locale axis (FA/EN) overrides type. (F11/DEC-028, F4/DEC-020)
+   ============================================================================= */
+
+/* ---- LIGHT (default) -------------------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  /* surfaces */
+  --sh-color-surface-base:    var(--sh-neutral-white);
+  --sh-color-surface-sunken:  var(--sh-neutral-01);
+  --sh-color-surface-raised:  var(--sh-neutral-white);
+  --sh-color-surface-overlay: var(--sh-neutral-white);
+  --sh-color-surface-brand:   var(--sh-primary-tint-1);
+  --sh-color-surface-success: var(--sh-success-tint-1);
+  --sh-color-surface-error:   var(--sh-error-tint-1);
+  --sh-color-surface-warning: var(--sh-warning-tint-1);
+  --sh-color-surface-info:    var(--sh-info-tint-1);
+  /* content (text + icon) */
+  --sh-color-content-primary:   var(--sh-neutral-black);
+  --sh-color-content-secondary: var(--sh-neutral-07);
+  --sh-color-content-tertiary:  var(--sh-neutral-06);
+  --sh-color-content-disabled:  var(--sh-neutral-05);
+  --sh-color-content-on-brand:  var(--sh-neutral-white);
+  --sh-color-content-brand:     var(--sh-primary);
+  --sh-color-content-success:   var(--sh-success-primary);
+  --sh-color-content-error:     var(--sh-error-primary);
+  --sh-color-content-warning:   var(--sh-warning-primary);
+  --sh-color-content-info:      var(--sh-info-primary);
+  /* borders */
+  --sh-color-border-subtle:  var(--sh-neutral-03);
+  --sh-color-border-default: var(--sh-neutral-04);
+  --sh-color-border-strong:  var(--sh-neutral-05);
+  --sh-color-border-brand:   var(--sh-primary-tint-4);
+  --sh-color-border-error:   var(--sh-error-tint-2);
+  --sh-color-border-success: var(--sh-success-tint-2);
+  --sh-color-border-warning: var(--sh-warning-tint-2);
+  --sh-color-border-info:    var(--sh-info-tint-2);
+  /* links */
+  --sh-color-link:         var(--sh-info-shade-1);
+  --sh-color-link-hover:   var(--sh-info-shade-2);
+  --sh-color-link-visited: var(--sh-primary-shade-2);
+  /* interaction state-layers (overlay opacities) */
+  --sh-state-hover:    rgba(25,25,25,0.04);
+  --sh-state-pressed:  rgba(25,25,25,0.08);
+  --sh-state-selected: var(--sh-primary-tint-1);
+  /* focus / overlay / skeleton / brand alias */
+  --sh-color-brand: var(--sh-primary);
+  --sh-color-focus: var(--sh-info-primary);
+  --sh-focus-ring-color: var(--sh-color-focus);
+  --sh-color-overlay: rgba(25,25,25,0.5);
+  --sh-color-skeleton: var(--sh-neutral-02);
+  --sh-color-skeleton-shimmer: var(--sh-neutral-03);
+  /* default shadows (light) */
+  --sh-elevation-1: var(--sh-shadow-sm);
+  --sh-elevation-2: var(--sh-shadow-md);
+  --sh-elevation-3: var(--sh-shadow-lg);
+  --sh-elevation-4: var(--sh-shadow-xl);
+  /* chart structural (light) */
+  --sh-chart-grid: var(--sh-neutral-03);
+  --sh-chart-axis: var(--sh-neutral-06);
+  --sh-chart-tick: var(--sh-neutral-08);
+  --sh-chart-zero: var(--sh-neutral-08);
+  --sh-chart-threshold: var(--sh-info-shade-2);
+}
+
+/* ---- DARK ------------------------------------------------------------------ */
+:root[data-theme="dark"] {
+  --sh-color-surface-base:    var(--sh-neutral-black);
+  --sh-color-surface-sunken:  var(--sh-neutral-13);
+  --sh-color-surface-raised:  var(--sh-neutral-12);
+  --sh-color-surface-overlay: var(--sh-neutral-11);
+  --sh-color-surface-brand:   var(--sh-primary-shade-8);
+  --sh-color-surface-success: var(--sh-success-shade-3);
+  --sh-color-surface-error:   var(--sh-error-shade-4);
+  --sh-color-surface-warning: var(--sh-warning-shade-4);
+  --sh-color-surface-info:    var(--sh-info-shade-4);
+  --sh-color-content-primary:   var(--sh-neutral-01);
+  --sh-color-content-secondary: var(--sh-neutral-06);
+  --sh-color-content-tertiary:  var(--sh-neutral-07);
+  --sh-color-content-disabled:  var(--sh-neutral-08);
+  --sh-color-content-on-brand:  var(--sh-neutral-white);
+  --sh-color-content-brand:     var(--sh-primary);
+  --sh-color-content-success:   var(--sh-success-primary);
+  --sh-color-content-error:     var(--sh-error-primary);
+  --sh-color-content-warning:   var(--sh-warning-primary);
+  --sh-color-content-info:      var(--sh-info-tint-4);
+  --sh-color-border-subtle:  var(--sh-neutral-11);
+  --sh-color-border-default: var(--sh-neutral-10);
+  --sh-color-border-strong:  var(--sh-neutral-09);
+  --sh-color-border-brand:   var(--sh-primary-shade-3);
+  --sh-color-border-error:   var(--sh-error-shade-2);
+  --sh-color-border-success: var(--sh-success-shade-2);
+  --sh-color-border-warning: var(--sh-warning-shade-2);
+  --sh-color-border-info:    var(--sh-info-shade-2);
+  --sh-color-link:         var(--sh-info-tint-4);
+  --sh-color-link-hover:   var(--sh-info-tint-3);
+  --sh-color-link-visited: var(--sh-primary-tint-6);
+  --sh-state-hover:    rgba(255,255,255,0.06);
+  --sh-state-pressed:  rgba(255,255,255,0.10);
+  --sh-state-selected: var(--sh-primary-shade-8);
+  --sh-color-focus: var(--sh-info-tint-4);
+  --sh-focus-ring-color: var(--sh-color-focus);
+  --sh-color-overlay: rgba(0,0,0,0.6);
+  --sh-color-skeleton: var(--sh-neutral-11);
+  --sh-color-skeleton-shimmer: var(--sh-neutral-10);
+  /* depth via tint + fainter shadows (F8) */
+  --sh-elevation-1: 0 1px 2px rgba(0,0,0,0.40);
+  --sh-elevation-2: 0 2px 8px rgba(0,0,0,0.44);
+  --sh-elevation-3: 0 8px 24px rgba(0,0,0,0.48);
+  --sh-elevation-4: 0 16px 48px rgba(0,0,0,0.52);
+  --sh-chart-grid: var(--sh-neutral-11);
+  --sh-chart-axis: var(--sh-neutral-07);
+  --sh-chart-tick: var(--sh-neutral-06);
+  --sh-chart-zero: var(--sh-neutral-06);
+  --sh-chart-threshold: var(--sh-info-tint-3);
+}
+
+/* ---- SYSTEM PREFERENCE (when no explicit data-theme set) ------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sh-color-surface-base:    var(--sh-neutral-black);
+    --sh-color-surface-sunken:  var(--sh-neutral-13);
+    --sh-color-surface-raised:  var(--sh-neutral-12);
+    --sh-color-surface-overlay: var(--sh-neutral-11);
+    --sh-color-surface-brand:   var(--sh-primary-shade-8);
+    --sh-color-content-primary:   var(--sh-neutral-01);
+    --sh-color-content-secondary: var(--sh-neutral-06);
+    --sh-color-content-tertiary:  var(--sh-neutral-07);
+    --sh-color-content-on-brand:  var(--sh-neutral-white);
+    --sh-color-border-subtle:  var(--sh-neutral-11);
+    --sh-color-border-default: var(--sh-neutral-10);
+    --sh-color-border-strong:  var(--sh-neutral-09);
+    --sh-color-overlay: rgba(0,0,0,0.6);
+    --sh-color-skeleton: var(--sh-neutral-11);
+    --sh-color-skeleton-shimmer: var(--sh-neutral-10);
+    --sh-elevation-1: 0 1px 2px rgba(0,0,0,0.40);
+    --sh-elevation-2: 0 2px 8px rgba(0,0,0,0.44);
+    --sh-elevation-3: 0 8px 24px rgba(0,0,0,0.48);
+    --sh-elevation-4: 0 16px 48px rgba(0,0,0,0.52);
+    --sh-chart-grid: var(--sh-neutral-11);
+    --sh-chart-axis: var(--sh-neutral-07);
+  }
+}
+
+/* ---- LOCALE AXIS (font + per-script leading + tracking) — F3/F4 (DEC-018/020) */
+/* Persian (default): font = IRANSansX; body leading = Figma (tall); tracking 0 */
+:root, :root:lang(fa), [lang="fa"] {
+  --sh-font: var(--sh-font-fa);
+  --sh-leading-body: var(--sh-leading-body-4);
+  --sh-tracking: 0;
+}
+/* Latin: font = Roboto; BODY leadings tightened (Roboto too airy at Persian leading); tracking 0 (label 0.04em) */
+:root:lang(en), [lang="en"] {
+  --sh-font: var(--sh-font-en);
+  --sh-leading-body-1: 34px; --sh-leading-body-2: 28px; --sh-leading-body-3: 26px;
+  --sh-leading-body-4: 24px; --sh-leading-body-5: 22px;
+  --sh-leading-body: 24px;
+  --sh-tracking-label: 0.04em; /* Latin overline/label tracking */
+}

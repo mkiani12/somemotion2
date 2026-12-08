@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شاهین — هویت برند و محصول</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #F2572D;
+  --orange-dim: rgba(242,87,45,0.15);
+  --orange-border: rgba(242,87,45,0.35);
+  --bg: #0A0A0C;
+  --bg2: #111115;
+  --bg3: rgba(255,255,255,0.04);
+  --bg4: rgba(255,255,255,0.07);
+  --text: #F0EDE8;
+  --text2: #9A9490;
+  --text3: #6A6460;
+  --rule: rgba(255,255,255,0.08);
+  --green: #4ADE80;
+  --blue: #60A5FA;
+  --yellow: #E8B560;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  font-family: 'Vazirmatn', sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ─── DECK ─────────────────────────────────────── */
+.deck {
+  width: 100%; height: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 72px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-40px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+.slide.exit {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ─── PROGRESS BAR ──────────────────────────────── */
+#progress-bar {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--orange);
+  transition: width 0.4s ease;
+  z-index: 100;
+}
+
+/* ─── SLIDE COUNTER ─────────────────────────────── */
+#slide-counter {
+  position: fixed;
+  bottom: 20px; left: 32px;
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+  z-index: 100;
+  direction: ltr;
+}
+
+/* ─── NAV ARROWS ────────────────────────────────── */
+.nav-btn {
+  position: fixed;
+  bottom: 12px;
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 6px 12px;
+  z-index: 100;
+  transition: color 0.2s;
+}
+.nav-btn:hover { color: var(--orange); }
+#nav-prev { left: 80px; }
+#nav-next { left: 120px; }
+
+/* ─── SLIDE NUMBER DOTS ─────────────────────────── */
+#dots {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 100;
+}
+.dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--text3);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.dot.active {
+  background: var(--orange);
+  transform: scale(1.4);
+}
+
+/* ─── GLOBAL ELEMENTS ───────────────────────────── */
+.slide-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0.85;
+}
+.slide-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.slide-sub {
+  font-size: 17px;
+  color: var(--text2);
+  line-height: 1.8;
+  max-width: 680px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+.card-accent {
+  border-color: var(--orange-border);
+  background: var(--orange-dim);
+}
+.orange { color: var(--orange); }
+.green  { color: var(--green); }
+.blue   { color: var(--blue); }
+.yellow { color: var(--yellow); }
+.dim    { color: var(--text2); }
+
+/* ─── SLIDE 1: COVER ────────────────────────────── */
+#s1 {
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(242,87,45,0.08) 0%, transparent 70%),
+              var(--bg);
+  text-align: center;
+}
+#s1 .brand-logo {
+  margin-bottom: 24px;
+}
+#s1 .brand-logo svg {
+  width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+#s1 .brand-en {
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: var(--text3);
+  text-transform: uppercase;
+  direction: ltr;
+  margin-bottom: 36px;
+}
+#s1 .tagline {
+  font-size: 20px;
+  color: var(--text2);
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0 auto 48px;
+}
+#s1 .tagline span { color: var(--orange); font-weight: 600; }
+#s1 .cover-pills {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#s1 .pill {
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--text2);
+}
+.cover-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242,87,45,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+
+/* ─── SLIDE 2: WHY WE EXIST ─────────────────────── */
+#s2 { text-align: center; }
+#s2 .def-box {
+  background: var(--bg3);
+  border: 1px solid var(--orange-border);
+  border-radius: 20px;
+  padding: 36px 48px;
+  max-width: 760px;
+  margin: 0 auto 36px;
+}
+#s2 .def-text {
+  font-size: 20px;
+  line-height: 1.9;
+  color: var(--text);
+  font-weight: 500;
+}
+#s2 .def-text strong { color: var(--orange); }
+#s2 .verbs {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+}
+#s2 .verb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 40px;
+  border-right: 1px solid var(--rule);
+}
+#s2 .verb-item:first-child { border-right: none; }
+#s2 .verb-icon { font-size: 28px; }
+#s2 .verb-fa { font-size: 22px; font-weight: 700; color: var(--orange); }
+#s2 .verb-en { font-size: 12px; color: var(--text3); direction: ltr; letter-spacing: 0.1em; }
+
+/* ─── SLIDE 3: BRAND ESSENCE ────────────────────── */
+#s3 { gap: 28px; }
+#s3 .essence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+}
+#s3 .essence-card {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 28px 24px;
+  transition: border-color 0.3s;
+}
+#s3 .essence-card:hover { border-color: var(--orange-border); }
+#s3 .ec-icon { font-size: 36px; margin-bottom: 14px; }
+#s3 .ec-title { font-size: 17px; font-weight: 700; color: var(--orange); margin-bottom: 10px; }
+#s3 .ec-title-en { font-size: 11px; color: var(--text3); direction: ltr; margin-bottom: 12px; letter-spacing: 0.05em; }
+#s3 .ec-body { font-size: 14px; color: var(--text2); line-height: 1.9; }
+#s3 .litmus {
+  background: var(--bg3);
+  border: 1px solid var(--orange-border);
+  border-radius: 12px;
+  padding: 16px 24px;
+  max-width: 1000px;
+  width: 100%;
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.8;
+  text-align: center;
+}
+#s3 .litmus strong { color: var(--orange); }
+
+/* ─── SLIDE 4: PERSONALITY ───────────────────────── */
+#s4 { gap: 24px; }
+#s4 .pers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 980px;
+  width: 100%;
+}
+#s4 .pc {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 24px;
+}
+#s4 .pc-num { font-size: 36px; font-weight: 900; color: var(--orange-border); line-height: 1; margin-bottom: 10px; }
+#s4 .pc-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+#s4 .pc-sub { font-size: 12px; color: var(--orange); margin-bottom: 12px; direction: ltr; letter-spacing: 0.05em; }
+#s4 .pc-body { font-size: 13px; color: var(--text2); line-height: 1.9; }
+
+/* ─── SLIDE 5: BRAND DRIVERS ────────────────────── */
+#s5 { gap: 28px; }
+#s5 .drivers-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 900px;
+  width: 100%;
+}
+#s5 .driver-card {
+  border-radius: 20px;
+  padding: 32px 28px;
+}
+#s5 .driver-card.primary {
+  background: linear-gradient(135deg, rgba(242,87,45,0.15), rgba(242,87,45,0.05));
+  border: 1px solid var(--orange-border);
+}
+#s5 .driver-card.secondary {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+}
+#s5 .driver-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+#s5 .primary .driver-badge { background: var(--orange); color: #fff; }
+#s5 .secondary .driver-badge { background: var(--bg4); color: var(--text2); }
+#s5 .driver-title { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+#s5 .primary .driver-title { color: var(--orange); }
+#s5 .secondary .driver-title { color: var(--text2); }
+#s5 .driver-en { font-size: 13px; color: var(--text3); direction: ltr; margin-bottom: 16px; }
+#s5 .driver-body { font-size: 14px; color: var(--text2); line-height: 1.9; }
+#s5 .driver-insight {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--text3);
+  font-style: italic;
+}
+
+/* ─── SLIDE 6: VALUES ────────────────────────────── */
+#s6 { gap: 24px; }
+#s6 .val-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 920px;
+  width: 100%;
+}
+#s6 .val-group { display: flex; flex-direction: column; gap: 12px; }
+#s6 .val-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+  text-transform: uppercase;
+  padding: 0 4px;
+}
+#s6 .val-card {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 20px 20px;
+  transition: border-color 0.3s;
+}
+#s6 .val-card:hover { border-color: var(--orange-border); }
+#s6 .val-icon { font-size: 22px; margin-bottom: 8px; }
+#s6 .val-name { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+#s6 .val-name-en { font-size: 11px; color: var(--orange); direction: ltr; margin-bottom: 10px; }
+#s6 .val-body { font-size: 13px; color: var(--text2); line-height: 1.8; }
+
+/* ─── SLIDE 7: BRAND IMAGE ───────────────────────── */
+#s7 { gap: 28px; }
+#s7 .image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 960px;
+  width: 100%;
+}
+#s7 .img-card {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+#s7 .img-card:hover { transform: translateY(-4px); border-color: var(--orange-border); }
+#s7 .img-icon { font-size: 44px; margin-bottom: 16px; }
+#s7 .img-title { font-size: 17px; font-weight: 700; color: var(--orange); margin-bottom: 10px; }
+#s7 .img-body { font-size: 14px; color: var(--text2); line-height: 1.8; }
+
+/* ─── SLIDE 8: BRAND IDENTITY ────────────────────── */
+#s8 { gap: 28px; }
+#s8 .identity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 920px;
+  width: 100%;
+}
+#s8 .id-card {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 32px 28px;
+}
+#s8 .id-icon { font-size: 32px; margin-bottom: 14px; }
+#s8 .id-type { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--orange); text-transform: uppercase; margin-bottom: 8px; }
+#s8 .id-title { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
+#s8 .id-body { font-size: 14px; color: var(--text2); line-height: 1.9; }
+#s8 .id-highlight {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--bg4);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text);
+  border-right: 3px solid var(--orange);
+}
+
+/* ─── SLIDE 9: TARGET AUDIENCE ───────────────────── */
+#s9 { gap: 28px; }
+#s9 .audience-wrap {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px;
+  max-width: 960px;
+  width: 100%;
+}
+#s9 .aud-primary {
+  background: linear-gradient(135deg, rgba(242,87,45,0.12), rgba(242,87,45,0.04));
+  border: 1px solid var(--orange-border);
+  border-radius: 20px;
+  padding: 32px 28px;
+}
+#s9 .aud-secondary {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 28px 24px;
+}
+#s9 .aud-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+#s9 .aud-primary .aud-badge { background: var(--orange); color: #fff; }
+#s9 .aud-secondary .aud-badge { background: var(--bg4); color: var(--text3); }
+#s9 .aud-title { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+#s9 .aud-body { font-size: 14px; color: var(--text2); line-height: 1.9; }
+#s9 .aud-traits { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+#s9 .trait {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+#s9 .trait-dot {
+  width: 6px; height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* ─── SLIDE 10: BRAND PROMISE ────────────────────── */
+#s10 {
+  background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(242,87,45,0.1) 0%, transparent 70%),
+              var(--bg);
+  text-align: center;
+}
+#s10 .promise-box {
+  max-width: 800px;
+  margin: 0 auto;
+}
+#s10 .promise-quote {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+#s10 .promise-quote span { color: var(--orange); }
+#s10 .promise-context {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.9;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+#s10 .promise-pillars {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#s10 .promise-pillar {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#s10 .promise-pillar span { color: var(--orange); font-size: 18px; }
+
+/* ─── SLIDE 11: BRAND STORY ──────────────────────── */
+#s11 { gap: 24px; }
+#s11 .story-wrap {
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#s11 .story-metaphor {
+  background: linear-gradient(135deg, rgba(242,87,45,0.1), rgba(242,87,45,0.03));
+  border: 1px solid var(--orange-border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.9;
+  text-align: center;
+}
+#s11 .story-metaphor .em { color: var(--orange); }
+#s11 .story-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+#s11 .story-block {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+#s11 .sb-icon { font-size: 13px; font-family: 'Courier New', monospace; font-weight: 700; color: var(--orange); letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 10px; }
+#s11 .sb-title { font-size: 14px; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+#s11 .sb-body { font-size: 13px; color: var(--text2); line-height: 1.85; }
+#s11 .story-signoff {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  padding: 16px;
+  border-top: 1px solid var(--rule);
+}
+#s11 .story-signoff span { color: var(--orange); }
+
+/* ─── SLIDE 12: VERBAL IDENTITY ──────────────────── */
+#s12 { gap: 24px; }
+#s12 .verbal-model {
+  background: var(--bg3);
+  border: 1px solid var(--orange-border);
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 700px;
+  text-align: center;
+}
+#s12 .verbal-model strong { color: var(--orange); }
+#s12 .verbal-table {
+  width: 100%;
+  max-width: 900px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#s12 .verbal-table th {
+  text-align: right;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rule);
+}
+#s12 .verbal-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: top;
+  line-height: 1.7;
+}
+#s12 .verbal-table tr:hover td { background: var(--bg4); }
+#s12 .vt-trait { font-weight: 700; color: var(--text); }
+#s12 .vt-en { font-size: 11px; color: var(--orange); direction: ltr; }
+#s12 .vt-do { color: var(--text2); }
+#s12 .vt-dont { color: #EF4444; }
+#s12 .vt-dont::before { content: "✕  "; }
+
+/* ─── SLIDE 13: MASCOT ────────────────────────────── */
+#s13 { padding: 32px 60px; }
+#s13 .mascot-layout {
+  display: grid;
+  grid-template-columns: 1fr 460px 1fr;
+  gap: 32px;
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+}
+#s13 .mascot-img-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 16px;
+}
+#s13 .mascot-img {
+  width: 200px;
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(242,87,45,0.2);
+  object-fit: cover;
+}
+#s13 .mascot-left { display: flex; flex-direction: column; gap: 12px; }
+#s13 .mascot-right { display: flex; flex-direction: column; gap: 12px; }
+#s13 .trait-card {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+#s13 .trait-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--orange); margin-bottom: 4px; }
+#s13 .trait-val { font-size: 14px; color: var(--text); }
+#s13 .mascot-name {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+#s13 .mascot-role {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  direction: ltr;
+  letter-spacing: 0.1em;
+}
+#s13 .mascot-kw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 14px;
+}
+#s13 .kw-pill {
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--orange-dim);
+  border: 1px solid var(--orange-border);
+  font-size: 11px;
+  color: var(--orange);
+}
+
+/* ─── SLIDE 14: SIGNOFF ──────────────────────────── */
+#s14 {
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(242,87,45,0.1) 0%, transparent 65%),
+              var(--bg);
+  text-align: center;
+}
+#s14 .signoff-logo {
+  margin-bottom: 12px;
+}
+#s14 .signoff-logo svg {
+  width: 220px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+#s14 .signoff-sep {
+  width: 60px;
+  height: 2px;
+  background: var(--orange);
+  margin: 0 auto 28px;
+  border-radius: 2px;
+}
+#s14 .signoff-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.8;
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+#s14 .signoff-text em {
+  color: var(--orange);
+  font-style: normal;
+}
+#s14 .signoff-url {
+  font-size: 14px;
+  color: var(--text3);
+  direction: ltr;
+  letter-spacing: 0.1em;
+  margin-bottom: 40px;
+}
+#s14 .summary-grid {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 800px;
+  margin: 0 auto;
+}
+#s14 .sum-item {
+  background: var(--bg3);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 13px;
+  color: var(--text2);
+}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ─── SLIDE 1: COVER ─────────────────────────── -->
+  <div class="slide active" id="s1">
+    <div class="cover-glow"></div>
+    <div class="brand-logo"><svg viewBox="0 0 6814 1511" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4151.58 901.967V548.495H4317.92V901.967C4317.92 997.662 4240.35 1075.24 4144.65 1075.24H3888.21V908.898H4144.65C4148.48 908.898 4151.58 905.795 4151.58 901.967Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1902.75 303.133L2305.19 354.951C2429.64 370.975 2522.84 476.935 2522.84 602.417V915.83H2034.83V749.491H2356.5V602.417C2356.5 560.59 2325.43 525.27 2283.95 519.929L1881.51 468.111L1902.75 303.133Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1457.23 735.627C1457.23 586.343 1578.24 465.324 1727.53 465.324H1975.3V631.664H1727.53C1670.11 631.664 1623.57 678.21 1623.57 735.627V908.897H1954.51V749.488H2120.85V908.897C2120.85 1000.76 2046.38 1075.24 1954.51 1075.24H1457.23V735.627Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M166.349 794.539V465.324H0.00870705V794.539C0.00870705 1037.6 197.052 1234.65 440.116 1234.65C683.181 1234.65 880.224 1037.6 880.224 794.539V731.317H713.884V794.539C713.884 945.736 591.314 1068.31 440.116 1068.31C288.918 1068.31 166.349 945.736 166.349 794.539Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3756.52 908.9V721.767H3922.86V1075.24H3004.52V908.9H3756.52Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1233.7 673.25V908.898H1725.79V1075.24H1254.49C1151.14 1075.24 1067.36 991.455 1067.36 888.105V673.25H1233.7Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1067.37 631.665V832.659H1233.71V576.218C1233.71 514.974 1184.06 465.325 1122.82 465.325H713.899V832.659H880.239V631.665H1067.37Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M797.062 1366.33C797.062 1305.09 846.71 1255.44 907.955 1255.44H1358.46V1421.78H797.062V1366.33Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3472.37 382.156H4033.76V548.496H3472.37V382.156Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M346.552 382.156H533.684V548.496H346.552V382.156Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2862.45 784.143V174.231H2696.11V784.143C2696.11 944.911 2826.44 1075.24 2987.21 1075.24H3306.02V548.495H3139.68V908.898H2987.21C2918.31 908.898 2862.45 853.044 2862.45 784.143Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3798.11 201.955C3798.11 140.711 3847.75 91.062 3909 91.062L4033.75 91.062L4033.75 257.402L3798.11 257.402L3798.11 201.955Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5503.09 125.717V999.001H5336.75V0.961914L5378.34 0.961915C5447.24 0.961918 5503.09 56.8166 5503.09 125.717ZM5752.6 181.163V999.001H5918.94L5918.94 645.527H6198.94C6315.79 645.527 6423.29 709.46 6479.08 812.142L6535.41 915.832H6457.84C6084.73 915.832 5726.08 1165.08 5585.53 1510.71L5779.59 1510.94C5903.29 1250.24 6166.74 1082.17 6457.84 1082.17H6813.02L6625.24 732.732C6540.34 576.476 6376.76 479.187 6198.94 479.187H5918.94L5918.94 292.057C5918.94 230.812 5869.29 181.163 5808.05 181.163H5752.6ZM4920.89 999.001V562.56H4962.48C5031.38 562.56 5087.23 618.415 5087.23 687.315V999.001H4920.89Z" fill="#F2572D"/>
+</svg></div>
+    <div class="brand-en">SHAHIN ANALYTICS · BRAND & PRODUCT IDENTITY</div>
+    <div class="tagline">
+      یک ناظر استراتژیک داده‌محور که<br>
+      <span>«پیچیدگی فنی»</span> را به <span>«بصیرت تصمیم‌ساز»</span> تبدیل می‌کند.
+    </div>
+    <div class="cover-pills">
+      <div class="pill">دیدن</div>
+      <div class="pill">فهمیدن</div>
+      <div class="pill">هدایت</div>
+      <div class="pill">B2B SaaS</div>
+      <div class="pill">پلتفرم‌های خبری</div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 2: WHY WE EXIST ──────────────────── -->
+  <div class="slide" id="s2">
+    <div class="slide-label">بنیاد</div>
+    <div class="slide-title">شاهین چیست؟</div>
+    <div class="def-box">
+      <div class="def-text">
+        «شاهین یک <strong>ناظر استراتژیک داده‌محور</strong> است که برای صاحبان پلتفرم‌های آنلاین طراحی شده تا
+        <strong>پیچیدگی‌های فنی پلتفرم</strong> را به <strong>بصیرت‌های تصمیم‌ساز مدیریتی</strong> تبدیل کند.»
+      </div>
+    </div>
+    <div class="verbs">
+      <div class="verb-item">
+        <div class="verb-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="1" fill="var(--orange)"/></svg></div>
+        <div class="verb-fa">دیدن</div>
+        <div class="verb-en">SEE</div>
+      </div>
+      <div class="verb-item">
+        <div class="verb-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+        <div class="verb-fa">فهمیدن</div>
+        <div class="verb-en">UNDERSTAND</div>
+      </div>
+      <div class="verb-item">
+        <div class="verb-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z" fill="rgba(242,87,45,0.25)" stroke="var(--orange)"/></svg></div>
+        <div class="verb-fa">هدایت</div>
+        <div class="verb-en">DIRECT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 3: BRAND ESSENCE ────────────────── -->
+  <div class="slide" id="s3">
+    <div class="slide-label">Brand Essence</div>
+    <div class="slide-title">جوهر برند</div>
+    <div class="essence-grid">
+      <div class="essence-card">
+        <div class="ec-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8"/><path d="M6 14l6-6 6 6"/><path d="M3 20h18"/></svg></div>
+        <div class="ec-title">اشراف از ارتفاع</div>
+        <div class="ec-title-en">AERIAL OVERSIGHT</div>
+        <div class="ec-body">شاهین در سطح زمین نمی‌ماند. اصالتش در «نگاه از بالاست». بر فراز پلتفرم پرواز می‌کند تا تصویر بزرگ را ببیند و فراتر از پیچیدگی‌های فنی، مسیر اصلی بیزینس را به وضوح نشان دهد.</div>
+      </div>
+      <div class="essence-card">
+        <div class="ec-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <div class="ec-title">آرامش ناشی از آگاهی</div>
+        <div class="ec-title-en">MASTERY-INDUCED CALM</div>
+        <div class="ec-body">هدف غایی شاهین تغییر وضعیت روانی صاحب پلتفرم است. «اضطراب ناشی از ندانستن» به «آرامش ناشی از تسلط» تبدیل می‌شود. با شاهین همه‌چیز تحت نظر است.</div>
+      </div>
+      <div class="essence-card">
+        <div class="ec-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg></div>
+        <div class="ec-title">قدرت ترجمه</div>
+        <div class="ec-title-en">TRANSLATION POWER</div>
+        <div class="ec-body">شاهین پلی است میان «پیچیدگی تکنولوژی» و «سادگی استراتژی». هنرش این است که هیچ داده‌ای گنگ باقی نمی‌ماند؛ مفاهیم سخت فنی به زبان مدیریتی ترجمه می‌شوند.</div>
+      </div>
+    </div>
+    <div class="litmus">
+      <strong>Brand Filter:</strong> «آیا این ویژگی به تسلط و اشراف صاحب پلتفرم کمک می‌کند یا او را در داده غرق می‌کند؟» — اگر پاسخ «غرق شدن» بود، آن ویژگی با جوهر شاهین در تضاد است.
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 4: PERSONALITY ──────────────────── -->
+  <div class="slide" id="s4">
+    <div class="slide-label">Brand Personality</div>
+    <div class="slide-title">شخصیت برند</div>
+    <div class="pers-grid">
+      <div class="pc">
+        <div class="pc-num">۰۱</div>
+        <div class="pc-title">بعد تخصص و اعتبار</div>
+        <div class="pc-sub">EXPERTISE & CREDIBILITY</div>
+        <div class="pc-body">ریشه و ستون اصلی برند. در دنیای تحلیل داده، اعتبار یک انتخاب نیست، شرط بقاست. شاهین به جزئیات اشراف دارد، از کلمات دقیق استفاده می‌کند و هیچ خروجی را بدون اعتبارسنجی ارائه نمی‌دهد.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-num">۰۲</div>
+        <div class="pc-title">شفافیت تصمیم‌ساز</div>
+        <div class="pc-sub">DECISION-GRADE CLARITY</div>
+        <div class="pc-body">وظیفه دارد «ترس از عدد» را در کاربر از بین ببرد. مانند متخصصی که کنار صاحب پلتفرم می‌نشیند و به جای اصطلاحات پیچیده، مفهوم پشت هر عدد را توضیح می‌دهد.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-num">۰۳</div>
+        <div class="pc-title">بعد هیجان</div>
+        <div class="pc-sub">AGILITY & MOMENTUM</div>
+        <div class="pc-body">صرفاً بر «به‌روز بودن» و «چابکی» تمرکز دارد. نشان دادن اینکه شاهین با آخرین تغییرات تکنولوژی‌های وب کاملاً همگام است و پیشرو است.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 5: DRIVERS ──────────────────────── -->
+  <div class="slide" id="s5">
+    <div class="slide-label">Brand Drivers</div>
+    <div class="slide-title">موتورهای روان‌شناختی</div>
+    <div class="drivers-wrap">
+      <div class="driver-card primary">
+        <div class="driver-badge">محرک اصلی</div>
+        <div class="driver-title">غرور</div>
+        <div class="driver-en">PRIDE</div>
+        <div class="driver-body">
+          شاهین با ارائه خروجی‌های دقیق و متمرکز، حس «مالک داده‌ها بودن» را به کاربر بازمی‌گرداند.
+          وقتی کاربر با استفاده از شاهین حس می‌کند از همه — تیم فنی، رقبا و بازار — مسلط‌تر است،
+          یک وابستگی روانی مثبت به برند پیدا می‌کند.
+        </div>
+        <div class="driver-insight">
+          شاهین دیگر فقط یک «ابزار» نیست — «چشم بینای صاحب پلتفرم» است.
+        </div>
+      </div>
+      <div class="driver-card secondary">
+        <div class="driver-badge">محرک مکمل</div>
+        <div class="driver-title">سهولت شناختی</div>
+        <div class="driver-en">COGNITIVE EASE</div>
+        <div class="driver-body">
+          انسان‌ها به دنبال هوشمندانه‌ترین مسیر با کمترین هزینه‌ی ذهنی هستند.
+          شاهین بار سنگین «پردازش و فهمیدن» را از دوش مدیر برمی‌دارد.
+          پیچیدگی‌های فنی به «بصیرت‌های آماده‌ی تصمیم‌گیری» تبدیل می‌شوند.
+        </div>
+        <div class="driver-insight">
+          هدف: شاهین به بخشی از روتین مدیریتی روزانه تبدیل شود.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 6: VALUES ───────────────────────── -->
+  <div class="slide" id="s6">
+    <div class="slide-label">Brand Values</div>
+    <div class="slide-title">ارزش‌های برند</div>
+    <div class="val-wrap">
+      <div class="val-group">
+        <div class="val-group-title">ارزش‌های غیرقابل‌لمس (Intangible Values) — روح برند</div>
+        <div class="val-card">
+          <div class="val-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="var(--orange)"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div>
+          <div class="val-name">اشراف استراتژیک</div>
+          <div class="val-name-en">Strategic Oversight</div>
+          <div class="val-body">صاحب پلتفرم همواره یک قدم از وقایع جلوتر است. یک نگاه پانورامیک که اجازه نمی‌دهد در پیچیدگی‌های فنی گم شود.</div>
+        </div>
+        <div class="val-card">
+          <div class="val-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="val-name">آرامش ناشی از تسلط</div>
+          <div class="val-name-en">Mastery-induced Calm</div>
+          <div class="val-body">انتقال حس ثبات به صاحب پلتفرم. کاربر پس از خروج از پنل، حس می‌کند همه‌چیز تحت کنترل و رصد دقیق است.</div>
+        </div>
+      </div>
+      <div class="val-group">
+        <div class="val-group-title">ارزش‌های قابل‌لمس (Tangible Values) — رفتار محصول</div>
+        <div class="val-card">
+          <div class="val-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h9M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+          <div class="val-name">صراحت و ایجاز</div>
+          <div class="val-name-en">Clarity & Brevity</div>
+          <div class="val-body">زیاده‌گویی وجود ندارد. متون، دکمه‌ها و راهنماها در کوتاه‌ترین و دقیق‌ترین شکل ممکن طراحی شده‌اند.</div>
+        </div>
+        <div class="val-card">
+          <div class="val-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div class="val-name">معماری بصری هدفمند</div>
+          <div class="val-name-en">Purposeful Visual Architecture</div>
+          <div class="val-body">Negative Space برای جلوگیری از آشفتگی ذهنی. Hierarchy که مهم‌ترین داده‌ها همیشه در بالاترین سطح دید باشند — تداعی‌گر نگاه از بالا.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 7: BRAND IMAGE ──────────────────── -->
+  <div class="slide" id="s7">
+    <div class="slide-label">Brand Image</div>
+    <div class="slide-title">تصویر برند در ذهن کاربر</div>
+    <div class="image-grid">
+      <div class="img-card">
+        <div class="img-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="1" fill="var(--orange)"/></svg></div>
+        <div class="img-title">چشم بیدار پلتفرم</div>
+        <div class="img-body">تبدیل شدن به یک «همراه همیشگی». کاربر حس می‌کند با داشتن شاهین هیچ غافلگیری ناخوشایندی در انتظارش نیست.</div>
+      </div>
+      <div class="img-card">
+        <div class="img-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v3M10.5 17.5L7 17M13.5 17.5L17 17M11 10l-5 5M13 10l5 5"/></svg></div>
+        <div class="img-title">مترجم هوشمند</div>
+        <div class="img-body">شاهین «پیچیدگی را به سادگی» تبدیل می‌کند. صاحب پلتفرم نباید برای فهمیدن وضعیت سایتش نیاز به مدرک مهندسی داشته باشد.</div>
+      </div>
+      <div class="img-card">
+        <div class="img-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" fill="rgba(242,87,45,0.1)"/></svg></div>
+        <div class="img-title">پرستیژ تسلط</div>
+        <div class="img-body">استفاده از شاهین به صاحب پلتفرم حس حرفه‌ای بودن و تسلط می‌دهد. شاهین بخشی از «پرستیژ مدیریتی» او می‌شود.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 8: BRAND IDENTITY ──────────────── -->
+  <div class="slide" id="s8">
+    <div class="slide-label">Brand Identity</div>
+    <div class="slide-title">«آنچه ما هستیم»</div>
+    <div class="identity-grid">
+      <div class="id-card">
+        <div class="id-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="id-type">Visual Identity</div>
+        <div class="id-title">هویت بصری</div>
+        <div class="id-body">
+          محیط شاهین باید تداعی‌گر «اتاق کنترل» (Control Room) باشد — نه یک اتاق کنترل شلوغ و استرس‌زا، بلکه محیطی مینیمال، مدرن و خلوت که در آن فقط «داده‌های حیاتی» درخشش دارند.
+        </div>
+        <div class="id-highlight">رنگ‌هایی که حس «دقت مهندسی» و «پایداری» را منتقل می‌کنند</div>
+      </div>
+      <div class="id-card">
+        <div class="id-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="id-type">Verbal Identity</div>
+        <div class="id-title">هویت کلامی</div>
+        <div class="id-body">
+          مدل «صدای واحد، لحن متغیر» — صدای شاهین همیشه حرفه‌ای و دقیق است، اما لحن او بسته به شرایط (خبر خوب یا بد) کمی تغییر می‌کند. استفاده از جملات کوتاه، قاطع و تحلیل‌گر.
+        </div>
+        <div class="id-highlight">«فکت‌های بصیرت‌بخش» به جای توصیف‌های طولانی</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 9: TARGET AUDIENCE ─────────────── -->
+  <div class="slide" id="s9">
+    <div class="slide-label">Target Audience</div>
+    <div class="slide-title">مخاطب هدف</div>
+    <div class="audience-wrap">
+      <div class="aud-primary">
+        <div class="aud-badge">مخاطب اصلی — Primary Target</div>
+        <div class="aud-title">مدیران و صاحبان کسب‌وکارهای آنلاین</div>
+        <div class="aud-body">
+          «پلتفرم آن‌ها به بلوغ اولیه رسیده و اکنون به دنبال تسلط استراتژیک بر وضعیت وب‌سایت خود هستند، اما بین داده‌های پیچیده فنی سردرگم شده‌اند.»
+        </div>
+        <div class="aud-traits">
+          <div class="trait">
+            <div class="trait-dot"></div>
+            <span>پلتفرم رشد اولیه را پشت سر گذاشته</span>
+          </div>
+          <div class="trait">
+            <div class="trait-dot"></div>
+            <span>نیاز به تصمیم‌گیری استراتژیک دارد</span>
+          </div>
+          <div class="trait">
+            <div class="trait-dot"></div>
+            <span>از پیچیدگی فنی سردرگم است</span>
+          </div>
+          <div class="trait">
+            <div class="trait-dot"></div>
+            <span>می‌خواهد «بدون ترس از اعداد» داده را بفهمد</span>
+          </div>
+        </div>
+      </div>
+      <div class="aud-secondary">
+        <div class="aud-badge">مخاطب ثانویه — Secondary Target</div>
+        <div class="aud-title">متخصصان SEO و Performance</div>
+        <div class="aud-body">
+          می‌خواهند از شاهین به عنوان دستیار هوشمند برای ارائه گزارش‌های قابل فهم به مدیران استفاده کنند.
+        </div>
+        <div class="aud-traits">
+          <div class="trait">
+            <div class="trait-dot" style="background:var(--text3)"></div>
+            <span>گزارش‌های آماده برای ارائه به مدیران</span>
+          </div>
+          <div class="trait">
+            <div class="trait-dot" style="background:var(--text3)"></div>
+            <span>تحلیل سریع‌تر بدون export دستی</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 10: BRAND PROMISE ──────────────── -->
+  <div class="slide" id="s10">
+    <div class="promise-box">
+      <div class="slide-label">Brand Promise</div>
+      <div class="promise-quote">
+        «با شاهین، پلتفرم شما<br><span>نقطه کوری</span> نخواهد داشت.»
+      </div>
+      <div class="promise-context">
+        وعده برند «تعهد تخطی‌ناپذیر» ما به صاحب پلتفرم است — چیزی که کاربر در هر بار استفاده از شاهین باید آن را لمس کند.
+      </div>
+      <div class="promise-pillars">
+        <div class="promise-pillar"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span> هیچ غافلگیری پنهان نیست</div>
+        <div class="promise-pillar"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg></span> داده به زبان بیزینس ترجمه می‌شود</div>
+        <div class="promise-pillar"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> آرامش ناشی از تسلط</div>
+        <div class="promise-pillar"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span> تصمیم‌گیری با کمترین اصطکاک ذهنی</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 11: BRAND STORY ─────────────────── -->
+  <div class="slide" id="s11">
+    <div class="slide-label">Brand Story</div>
+    <div class="slide-title">داستان برند</div>
+    <div class="story-wrap">
+      <div class="story-metaphor">
+        <span class="em">ناخدا</span> در اقیانوس داده‌ها کشتی می‌راند — نیمی از مسیر زیر آب است.
+        <span class="em">شاهین</span> از اوج برمی‌خیزد؛ نه ناخداست، نه بخشی از موتورخانه —
+        <strong class="em">او بال‌های ناخداست.</strong>
+      </div>
+      <div class="story-blocks">
+        <div class="story-block">
+          <div class="sb-icon">01</div>
+          <div class="sb-title">مشکل صاحب پلتفرم</div>
+          <div class="sb-body">در اقیانوسی از داده‌های متلاطم محاصره شده. می‌داند زیر این سطح ناآرام هم فرصت صعود نهفته و هم صخره‌های خطرناک افت — اما غرق شدن در جزئیات، دید استراتژیک او را تار می‌کند.</div>
+        </div>
+        <div class="story-block">
+          <div class="sb-icon">02</div>
+          <div class="sb-title">راه‌حل شاهین</div>
+          <div class="sb-body">شاهین زاده شد تا مِه غلیظ را کنار بزند. با چشمانی که هرگز پلک نمی‌زنند، صخره‌های پنهان را پیش از برخورد می‌بیند و با زبانی شفاف به ناخدا هشدار می‌دهد.</div>
+        </div>
+        <div class="story-block">
+          <div class="sb-icon">03</div>
+          <div class="sb-title">تحول کاربر</div>
+          <div class="sb-body">«اضطراب ناشی از ابهام» به «قدرت ناشی از آگاهی» تبدیل می‌شود. صاحب پلتفرم دیگر فقط ناظر اعداد نیست؛ هدایت‌گر مسیر است.</div>
+        </div>
+        <div class="story-block">
+          <div class="sb-icon">04</div>
+          <div class="sb-title">نتیجه</div>
+          <div class="sb-body">ناخدا با خیالی آسوده به افق‌های رشد بیزینس فکر می‌کند — چرا که می‌داند در عمیق‌ترین لایه‌های فنی، هیچ نقطه‌ی کوری از دید این ناظر هوشمند پنهان نمی‌ماند.</div>
+        </div>
+      </div>
+      <div class="story-signoff">
+        «شما دیگر فقط <span>عدد نمی‌بینید</span> — شما <span>مسیر حرکت</span> را می‌بینید.»
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 12: VERBAL IDENTITY ────────────── -->
+  <div class="slide" id="s12">
+    <div class="slide-label">Verbal Identity</div>
+    <div class="slide-title">هویت کلامی</div>
+    <div class="verbal-model">
+      مدل <strong>«صدای واحد، لحن متغیر»</strong> — صدا همیشه حرفه‌ای است، لحن بسته به بافت تغییر می‌کند.
+    </div>
+    <table class="verbal-table">
+      <thead>
+        <tr>
+          <th>ویژگی</th>
+          <th>توصیف و باید</th>
+          <th>نبایدها (خط قرمز)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="vt-trait">قاطعیت</div><div class="vt-en">Decisiveness</div></td>
+          <td class="vt-do">جملات کوتاه و با اطمینان. مستقیم رفتن سر موضوع.</td>
+          <td class="vt-dont">استفاده از «شاید»، «احتمالاً»، «به نظر می‌رسد».</td>
+        </tr>
+        <tr>
+          <td><div class="vt-trait">ایجاز</div><div class="vt-en">Brevity</div></td>
+          <td class="vt-do">مستقیم رفتن سر اصل مطلب. احترام به زمان صاحب پلتفرم.</td>
+          <td class="vt-dont">پرگویی، لفاظی و مقدمه‌چینی‌های طولانی.</td>
+        </tr>
+        <tr>
+          <td><div class="vt-trait">صمیمیت هوشمند</div><div class="vt-en">Intellectual Warmth</div></td>
+          <td class="vt-do">تکیه‌کلام‌های تحلیلی و لبخند ملایم در متن.</td>
+          <td class="vt-dont">صمیمیت افراطی، لودگی یا ایموجی‌های زیاد.</td>
+        </tr>
+        <tr>
+          <td><div class="vt-trait">شفافیت</div><div class="vt-en">Clarity</div></td>
+          <td class="vt-do">ترجمه مفاهیم سخت به زبان استراتژیک.</td>
+          <td class="vt-dont">مخفف‌های فنی بدون توضیح اثر بیزینسی.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── SLIDE 13: MASCOT ──────────────────────── -->
+  <div class="slide" id="s13">
+    <div class="slide-label">Brand Mascot</div>
+    <div class="slide-title" style="margin-bottom:20px">شخصیت بصری شاهین</div>
+    <div class="mascot-layout">
+      <div class="mascot-left">
+        <div class="trait-card">
+          <div class="trait-label">سن / جنسیت</div>
+          <div class="trait-val">مرد — حدود ۲۷ سال</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">ظاهر</div>
+          <div class="trait-val">هودی مشکی · جین آبی تیره · عینک دایره‌ای</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">اکسسوری</div>
+          <div class="trait-val">ساعت Citizen · لپ‌تاپ با لوگوی شاهین</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">سبک طراحی</div>
+          <div class="trait-val">3D نرم — Pixar-inspired · نورپردازی فلت</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">انرژی</div>
+          <div class="trait-val">متوسط تا مثبت — بدون هیجان افراطی</div>
+        </div>
+      </div>
+      <div class="mascot-img-wrap" style="flex-direction:column;gap:14px">
+        <div style="display:flex;flex-direction:row;gap:16px;justify-content:center">
+          <img src="assets/shahin-personality-standing.jpg" class="mascot-img" alt="شاهین – حالت ایستاده">
+          <img src="assets/shahin-personality-analytical.jpg" class="mascot-img" alt="شاهین – حالت تحلیلی">
+        </div>
+        <div class="mascot-name">شاهین</div>
+        <div class="mascot-role">BRAND MASCOT · SHAHIN ANALYTICS</div>
+        <div class="mascot-kw">
+          <span class="kw-pill">کنجکاو</span>
+          <span class="kw-pill">دقیق</span>
+          <span class="kw-pill">صمیمی</span>
+          <span class="kw-pill">تحلیل‌گر</span>
+          <span class="kw-pill">شوخ‌طبع</span>
+          <span class="kw-pill">مینیمال</span>
+        </div>
+      </div>
+      <div class="mascot-right">
+        <div class="trait-card">
+          <div class="trait-label">احساس غالب</div>
+          <div class="trait-val">لبخند ملایم در ۸۰٪ موارد</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">نحوه بیان</div>
+          <div class="trait-val">«بذار داده‌ها رو ببینیم» · «این عدد یه راز داره!»</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">رفتار شاخص</div>
+          <div class="trait-val">هنگام فکر کردن چانه‌اش را لمس می‌کند</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">طنز</div>
+          <div class="trait-val">هوشمند، زیرپوستی و مرتبط با داده</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-label">کاربردها</div>
+          <div class="trait-val">تحلیل داده · آموزش · مارکتینگ · استیکر</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 14: SIGN-OFF ────────────────────── -->
+  <div class="slide" id="s14">
+    <div class="signoff-logo"><svg viewBox="0 0 6814 1511" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4151.58 901.967V548.495H4317.92V901.967C4317.92 997.662 4240.35 1075.24 4144.65 1075.24H3888.21V908.898H4144.65C4148.48 908.898 4151.58 905.795 4151.58 901.967Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1902.75 303.133L2305.19 354.951C2429.64 370.975 2522.84 476.935 2522.84 602.417V915.83H2034.83V749.491H2356.5V602.417C2356.5 560.59 2325.43 525.27 2283.95 519.929L1881.51 468.111L1902.75 303.133Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1457.23 735.627C1457.23 586.343 1578.24 465.324 1727.53 465.324H1975.3V631.664H1727.53C1670.11 631.664 1623.57 678.21 1623.57 735.627V908.897H1954.51V749.488H2120.85V908.897C2120.85 1000.76 2046.38 1075.24 1954.51 1075.24H1457.23V735.627Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M166.349 794.539V465.324H0.00870705V794.539C0.00870705 1037.6 197.052 1234.65 440.116 1234.65C683.181 1234.65 880.224 1037.6 880.224 794.539V731.317H713.884V794.539C713.884 945.736 591.314 1068.31 440.116 1068.31C288.918 1068.31 166.349 945.736 166.349 794.539Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3756.52 908.9V721.767H3922.86V1075.24H3004.52V908.9H3756.52Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1233.7 673.25V908.898H1725.79V1075.24H1254.49C1151.14 1075.24 1067.36 991.455 1067.36 888.105V673.25H1233.7Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1067.37 631.665V832.659H1233.71V576.218C1233.71 514.974 1184.06 465.325 1122.82 465.325H713.899V832.659H880.239V631.665H1067.37Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M797.062 1366.33C797.062 1305.09 846.71 1255.44 907.955 1255.44H1358.46V1421.78H797.062V1366.33Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3472.37 382.156H4033.76V548.496H3472.37V382.156Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M346.552 382.156H533.684V548.496H346.552V382.156Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2862.45 784.143V174.231H2696.11V784.143C2696.11 944.911 2826.44 1075.24 2987.21 1075.24H3306.02V548.495H3139.68V908.898H2987.21C2918.31 908.898 2862.45 853.044 2862.45 784.143Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3798.11 201.955C3798.11 140.711 3847.75 91.062 3909 91.062L4033.75 91.062L4033.75 257.402L3798.11 257.402L3798.11 201.955Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5503.09 125.717V999.001H5336.75V0.961914L5378.34 0.961915C5447.24 0.961918 5503.09 56.8166 5503.09 125.717ZM5752.6 181.163V999.001H5918.94L5918.94 645.527H6198.94C6315.79 645.527 6423.29 709.46 6479.08 812.142L6535.41 915.832H6457.84C6084.73 915.832 5726.08 1165.08 5585.53 1510.71L5779.59 1510.94C5903.29 1250.24 6166.74 1082.17 6457.84 1082.17H6813.02L6625.24 732.732C6540.34 576.476 6376.76 479.187 6198.94 479.187H5918.94L5918.94 292.057C5918.94 230.812 5869.29 181.163 5808.05 181.163H5752.6ZM4920.89 999.001V562.56H4962.48C5031.38 562.56 5087.23 618.415 5087.23 687.315V999.001H4920.89Z" fill="#F2572D"/>
+</svg></div>
+    <div class="signoff-sep"></div>
+    <div class="signoff-text">
+      «شاهین؛ <em>تکیه‌گاه استراتژیک</em> شما<br>در <em>فراز و فرود داده‌ها</em>.»
+    </div>
+    <div class="signoff-url">shahin.live</div>
+    <div class="summary-grid">
+      <div class="sum-item">اشراف از ارتفاع</div>
+      <div class="sum-item">آرامش از آگاهی</div>
+      <div class="sum-item">قدرت ترجمه</div>
+      <div class="sum-item">چشم بیدار پلتفرم</div>
+      <div class="sum-item">مترجم هوشمند</div>
+      <div class="sum-item">پرستیژ تسلط</div>
+      <div class="sum-item">صراحت و ایجاز</div>
+      <div class="sum-item">نقطه کوری نخواهید داشت</div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- Controls -->
+<div id="progress-bar"></div>
+<div id="slide-counter">1 / 14</div>
+<button class="nav-btn" id="nav-prev">‹</button>
+<button class="nav-btn" id="nav-next">›</button>
+<div id="dots"></div>
+
+<script>
+const TOTAL = 14;
+let current = 0;
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const bar = document.getElementById('progress-bar');
+const counter = document.getElementById('slide-counter');
+const dotsEl = document.getElementById('dots');
+
+// Build dots
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  if (n < 0 || n >= TOTAL || n === current) return;
+  const prev = current;
+  slides[prev].classList.remove('active');
+  slides[prev].classList.add('exit');
+  setTimeout(() => slides[prev].classList.remove('exit'), 400);
+  current = n;
+  slides[current].classList.add('active');
+  update();
+}
+
+function update() {
+  const pct = ((current + 1) / TOTAL * 100).toFixed(1);
+  bar.style.width = pct + '%';
+  counter.textContent = (current + 1) + ' / ' + TOTAL;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+document.getElementById('nav-next').addEventListener('click', () => goTo(current + 1));
+document.getElementById('nav-prev').addEventListener('click', () => goTo(current - 1));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current - 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current + 1);
+  if (e.key === 'Home') goTo(0);
+  if (e.key === 'End')  goTo(TOTAL - 1);
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('.nav-btn') || e.target.closest('.dot')) return;
+  if (e.clientX > window.innerWidth / 2) goTo(current + 1);
+  else goTo(current - 1);
+});
+
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* =============================================================================
+   SHAHIN DESIGN SYSTEM — GRID & LAYOUT utilities (F6, DEC-045)
+   Two desktop variants (with sidebar / without) + a 12-column content grid.
+   Grounded in shahin-dashboard (sidebar 256px, fluid content, 24px padding).
+   RTL-safe via CSS grid direction + logical properties. Framework-agnostic.
+   ============================================================================= */
+
+/* ---- App layout WITH sidebar (default.vue equivalent) -------------------- */
+.sh-app {
+  display: grid;
+  grid-template-columns: var(--sh-layout-sidebar) 1fr; /* dir-aware: sidebar sits at inline-start */
+  min-block-size: 100vh;
+}
+.sh-app__sidebar {
+  background: var(--sh-color-surface-sunken);
+  border-inline-end: var(--sh-border-1) solid var(--sh-color-border-subtle);
+  padding: var(--sh-space-16);
+  overflow: auto;
+}
+.sh-app__content {
+  min-inline-size: 0;                 /* allow content (tables/charts) to shrink, not overflow */
+  padding: var(--sh-space-16);        /* mobile/base */
+}
+@media (min-width: 1280px) {          /* lg */
+  .sh-app__content { padding: var(--sh-space-24); }
+}
+/* collapse to single column below md — sidebar becomes an off-canvas drawer (app wires toggle) */
+@media (max-width: 959px) {
+  .sh-app { grid-template-columns: 1fr; }
+  .sh-app__sidebar { display: none; }
+}
+
+/* ---- Layout WITHOUT sidebar (blank.vue equivalent) ----------------------- */
+.sh-full { min-block-size: 100vh; }
+.sh-full > .sh-app__content,
+.sh-full.sh-app__content { padding: var(--sh-space-16); }
+@media (min-width: 1280px) { .sh-full.sh-app__content { padding: var(--sh-space-24); } }
+
+/* ---- Auth two-pane shell (L3) — form pane + brand pane --------------------- */
+.sh-auth { min-block-size: 100vh; display: grid; grid-template-columns: 1fr; }
+@media (min-width: 600px)  { .sh-auth { grid-template-columns: 1fr 1fr; } }      /* md: 50/50 */
+@media (min-width: 1280px) { .sh-auth { grid-template-columns: 4fr 8fr; } }      /* lg: form 1/3, brand 2/3 */
+.sh-auth__form {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--sh-space-32); background: var(--sh-color-surface-base);
+}
+.sh-auth__brand { display: none; }
+@media (min-width: 600px) {
+  .sh-auth__brand {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--sh-space-24); padding: var(--sh-space-48);
+    background: var(--sh-color-brand); color: var(--sh-color-content-on-brand);
+  }
+}
+
+/* ---- Container: fluid by default; opt-in capped/centered for reading/forms */
+.sh-container { inline-size: 100%; }                 /* fluid (dashboards) */
+.sh-container--capped {                              /* wide centered max-width (1224 — wide dashboards) */
+  max-inline-size: var(--sh-container-max);
+  margin-inline: auto;
+}
+.sh-container--form {                                /* form/document/wizard cap (1024 — matches app) */
+  max-inline-size: var(--sh-container-form);
+  margin-inline-start: 0;                            /* app left-aligns forms (ms-0) */
+}
+.sh-container--narrow { max-inline-size: 640px; margin-inline: auto; }  /* auth/single-form */
+
+/* ---- Common content-pattern helpers (GRID-PATTERNS.md) -------------------- */
+.sh-stack { display: flex; flex-direction: column; gap: var(--sh-space-16); }   /* vertical card stack (G11) */
+.sh-stack--lg { gap: var(--sh-space-24); }
+.sh-form-actions {                                   /* form footer: right on desktop, sticky bottom on mobile */
+  display: flex; justify-content: flex-end; gap: var(--sh-space-12); margin-block-start: var(--sh-space-24);
+}
+@media (max-width: 959px) {
+  .sh-form-actions--sticky {
+    position: fixed; inset-block-end: 0; inset-inline: 0; padding: var(--sh-space-16);
+    background: var(--sh-color-surface-raised); box-shadow: var(--sh-elevation-2); z-index: var(--sh-z-sticky);
+  }
+}
+
+/* ---- 12-column grid ------------------------------------------------------ */
+.sh-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sh-grid-gutter);
+}
+.sh-col-1 { grid-column: span 1; }  .sh-col-2 { grid-column: span 2; }
+.sh-col-3 { grid-column: span 3; }  .sh-col-4 { grid-column: span 4; }
+.sh-col-5 { grid-column: span 5; }  .sh-col-6 { grid-column: span 6; }
+.sh-col-7 { grid-column: span 7; }  .sh-col-8 { grid-column: span 8; }
+.sh-col-9 { grid-column: span 9; }  .sh-col-10 { grid-column: span 10; }
+.sh-col-11 { grid-column: span 11; } .sh-col-12 { grid-column: span 12; }
+/* responsive: stack to full width below md (common dashboard pattern) */
+@media (max-width: 959px) {
+  [class*="sh-col-"] { grid-column: span 12; }
+}
+/* gutter overrides (map to spacing scale) */
+.sh-grid--gutter-8  { --sh-grid-gutter: var(--sh-space-8); }
+.sh-grid--gutter-12 { --sh-grid-gutter: var(--sh-space-12); }
+.sh-grid--gutter-16 { --sh-grid-gutter: var(--sh-space-16); }
+.sh-grid--gutter-24 { --sh-grid-gutter: var(--sh-space-24); }

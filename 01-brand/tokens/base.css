@@ -1,0 +1,79 @@
+/* =============================================================================
+   SHAHIN DESIGN SYSTEM — BASE LAYER
+   Reset + element defaults wired to tokens. Framework-agnostic. (F4/F9/F12)
+   Font files go in ../assets/fonts/ (IRANSansX, Roboto, Vazirmatn). System fallback
+   used until added — structure renders correctly regardless.
+   ============================================================================= */
+
+/* @font-face — real Shahin fonts (same files the dashboard uses) */
+@font-face {
+  font-family: "IRANSansX";
+  src: url("../assets/fonts/IRANSansXV.woff") format("woff");
+  font-weight: 100 900;   /* variable */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("../assets/fonts/Roboto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--sh-font, var(--sh-font-fa));
+  font-size: var(--sh-text-body-4);
+  line-height: var(--sh-leading-body, var(--sh-leading-body-4));
+  letter-spacing: var(--sh-tracking, 0);
+  color: var(--sh-color-content-primary);
+  background: var(--sh-color-surface-base);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--sh-duration-base) var(--sh-ease-standard),
+              color var(--sh-duration-base) var(--sh-ease-standard);
+}
+
+/* Persian: never track; no kashida justification (F4/DEC-020) */
+:lang(fa), [dir="rtl"] { letter-spacing: 0; }
+:lang(fa) { text-align: start; }
+
+/* Numeric alignment for data (F4) */
+.sh-tabular { font-variant-numeric: tabular-nums; }
+
+/* Links */
+a { color: var(--sh-color-link); text-decoration: none; }
+a:hover { color: var(--sh-color-link-hover); text-decoration: underline; }
+a:visited { color: var(--sh-color-link-visited); }
+
+/* Focus-visible ring (F12/DEC-029) — keyboard only */
+:focus-visible {
+  outline: var(--sh-focus-ring-width) var(--sh-focus-ring-style) var(--sh-focus-ring-color);
+  outline-offset: var(--sh-focus-ring-offset);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* Custom scrollbar (from app evidence) */
+* { scrollbar-width: thin; scrollbar-color: var(--sh-neutral-05) transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: var(--sh-neutral-05); border-radius: var(--sh-radius-pill); }
+
+/* Reduced motion (F9/DEC-026) — mandatory a11y. "Less, not zero": spatial motion
+   (transform/slide/scale/size) jumps to its end state; opacity and colour feedback keep
+   their token durations; loops stop. Essential progress indicators opt out with
+   data-sh-motion="essential" (e.g. ShSpinner) and slow themselves down instead. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-property: opacity, color, background-color, border-color, box-shadow, outline-color !important;
+    scroll-behavior: auto !important;
+  }
+  :not([data-sh-motion="essential"], [data-sh-motion="essential"] *),
+  :not([data-sh-motion="essential"], [data-sh-motion="essential"] *)::before,
+  :not([data-sh-motion="essential"], [data-sh-motion="essential"] *)::after {
+    animation-iteration-count: 1 !important;
+  }
+}

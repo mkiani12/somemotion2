@@ -1,0 +1,9 @@
+/* SHAHIN DESIGN SYSTEM — token entrypoint.
+   Import this one file to get everything: primitives → semantics → base.
+   Usage:  <link rel="stylesheet" href="/tokens/index.css">
+   Set theme:  <html data-theme="light|dark" lang="fa|en" dir="rtl|ltr"> */
+@import url("./primitive.css");
+@import url("./semantic.css");
+@import url("./base.css");
+@import url("./typography.css");
+@import url("./layout.css");

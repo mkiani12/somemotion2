@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A colourful "wallpaper" backdrop so the widget's background transparency is visible
+     in the live preview. Rounded to frame the previewed widget. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="135"
+        android:startColor="@color/today_bottom"
+        android:centerColor="@color/green"
+        android:endColor="@color/orange"
+        android:type="linear" />
+    <corners android:radius="26dp" />
+</shape>

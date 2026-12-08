@@ -1,0 +1,117 @@
+/* =============================================================================
+   SHAHIN DESIGN SYSTEM — PRIMITIVE TOKENS (Tier 1)
+   Context-free raw values. REFERENCE ONLY — components consume the SEMANTIC tier
+   (semantic.css), never these directly. Source specs: tokens/*.spec.md (Phase 1).
+   Framework-agnostic pure CSS custom properties (DEC-030).
+   ============================================================================= */
+:root {
+  /* ---- COLOR · Primary (brand) — Tint/Primary/Shade (F1, DEC-012/013) ------- */
+  --sh-primary-tint-1: #FFEFEA;  --sh-primary-tint-2: #FFDED5;  --sh-primary-tint-3: #FFCEC1;
+  --sh-primary-tint-4: #FFBEAC;  --sh-primary-tint-5: #FFAD97;  --sh-primary-tint-6: #FF9D82;
+  --sh-primary-tint-7: #FF8D6D;  --sh-primary-tint-8: #FF7D59;  --sh-primary-tint-9: #FF6C44;
+  --sh-primary:        #FF5C2F;
+  --sh-primary-shade-1: #E14F27; --sh-primary-shade-2: #C64724; --sh-primary-shade-3: #AC3F21;
+  --sh-primary-shade-4: #93371D; --sh-primary-shade-5: #7A2F1A; --sh-primary-shade-6: #622716;
+  --sh-primary-shade-7: #4A1F13; --sh-primary-shade-8: #362622; --sh-primary-shade-9: #221712;
+
+  /* ---- COLOR · Neutral (15) ------------------------------------------------- */
+  --sh-neutral-white: #FFFFFF;
+  --sh-neutral-01: #FAFAFA; --sh-neutral-02: #F5F5F5; --sh-neutral-03: #EEEEEE;
+  --sh-neutral-04: #E0E0E0; --sh-neutral-05: #B8B8B8; --sh-neutral-06: #9A9A9A;
+  --sh-neutral-07: #7C7C7C; --sh-neutral-08: #666666; --sh-neutral-09: #4D4D4D;
+  --sh-neutral-10: #3A3A3A; --sh-neutral-11: #252525; --sh-neutral-12: #202020;
+  --sh-neutral-13: #1F1F1F; --sh-neutral-black: #191919;
+
+  /* ---- COLOR · State (9 each) ----------------------------------------------- */
+  --sh-error-tint-1: #FFF7F7; --sh-error-tint-2: #FFC2C2; --sh-error-tint-3: #FFA3A3; --sh-error-tint-4: #FF8585;
+  --sh-error-primary: #FF6666;
+  --sh-error-shade-1: #CC5252; --sh-error-shade-2: #993D3D; --sh-error-shade-3: #662929; --sh-error-shade-4: #2D1F1F;
+
+  --sh-success-tint-1: #F5FBF5; --sh-success-tint-2: #B7DFB9; --sh-success-tint-3: #94CF96; --sh-success-tint-4: #70BF73;
+  --sh-success-primary: #4CAF50;
+  --sh-success-shade-1: #3D8C40; --sh-success-shade-2: #2E6930; --sh-success-shade-3: #1E4620; --sh-success-shade-4: #0F2310;
+
+  --sh-warning-tint-1: #FDF7F4; --sh-warning-tint-2: #F7E1D6; --sh-warning-tint-3: #EEC3AD; --sh-warning-tint-4: #E29770;
+  --sh-warning-primary: #D56A32;
+  --sh-warning-shade-1: #AA5528; --sh-warning-shade-2: #80401E; --sh-warning-shade-3: #552A14; --sh-warning-shade-4: #2B150A;
+
+  --sh-info-tint-1: #F2F9FF; --sh-info-tint-2: #DFEFFE; --sh-info-tint-3: #9DCEFB; --sh-info-tint-4: #7DBDFA;
+  --sh-info-primary: #5CADF9;
+  --sh-info-shade-1: #4A8AC7; --sh-info-shade-2: #376895; --sh-info-shade-3: #254564; --sh-info-shade-4: #122332;
+
+  /* ---- SPACING (4px base, px-named) — F5/DEC-021/022 ------------------------ */
+  --sh-space-0: 0; --sh-space-4: 4px; --sh-space-8: 8px; --sh-space-10: 10px; --sh-space-12: 12px;
+  --sh-space-16: 16px; --sh-space-20: 20px; --sh-space-24: 24px; --sh-space-32: 32px; --sh-space-36: 36px;
+  --sh-space-40: 40px; --sh-space-48: 48px; --sh-space-56: 56px; --sh-space-64: 64px; --sh-space-72: 72px;
+  --sh-space-80: 80px; --sh-space-92: 92px; --sh-space-120: 120px; --sh-space-128: 128px;
+
+  /* ---- RADIUS & BORDER — F7/DEC-024 ---------------------------------------- */
+  --sh-radius-0: 0; --sh-radius-2: 2px; --sh-radius-4: 4px; --sh-radius-8: 8px;
+  --sh-radius-12: 12px; --sh-radius-16: 16px; --sh-radius-pill: 9999px; --sh-radius-circle: 50%;
+  --sh-radius-default: var(--sh-radius-8);
+  --sh-border-1: 1px; --sh-border-2: 2px; --sh-border-3: 3px;
+
+  /* ---- TYPOGRAPHY — F3/F4 (DEC-017/018/019/020) ---------------------------- */
+  --sh-font-fa: "IRANSansX", "Vazirmatn", system-ui, sans-serif;
+  --sh-font-en: "Roboto", system-ui, sans-serif;
+  --sh-weight-regular: 400; --sh-weight-medium: 500; --sh-weight-semibold: 600; --sh-weight-bold: 700;
+  /* sizes */
+  --sh-text-display-1: 48px; --sh-text-display-2: 40px;
+  --sh-text-heading-1: 36px; --sh-text-heading-2: 31px; --sh-text-heading-3: 27px; --sh-text-heading-4: 24px;
+  --sh-text-heading-5: 21px; --sh-text-heading-6: 18px; --sh-text-heading-7: 16px; --sh-text-heading-8: 14px;
+  --sh-text-body-1: 24px; --sh-text-body-2: 20px; --sh-text-body-3: 18px; --sh-text-body-4: 16px; --sh-text-body-5: 14px;
+  --sh-text-button-1: 16px; --sh-text-button-2: 14px; --sh-text-button-3: 12px;
+  --sh-text-caption-1: 14px; --sh-text-caption-2: 12px; --sh-text-label-1: 12px;
+  /* line-heights — COMPLETE, Persian/Figma values (Latin body tightened in semantic.css). All 18 Figma steps. */
+  --sh-leading-heading-1: 54px; --sh-leading-heading-2: 46px; --sh-leading-heading-3: 40px; --sh-leading-heading-4: 36px;
+  --sh-leading-heading-5: 32px; --sh-leading-heading-6: 26px; --sh-leading-heading-7: 24px; --sh-leading-heading-8: 20px;
+  --sh-leading-body-1: 44px; --sh-leading-body-2: 36px; --sh-leading-body-3: 30px; --sh-leading-body-4: 28px; --sh-leading-body-5: 26px;
+  --sh-leading-button-1: 26px; --sh-leading-button-2: 24px; --sh-leading-button-3: 20px;
+  --sh-leading-caption-1: 20px; --sh-leading-caption-2: 18px;
+  /* extensions (Shahin, not Figma — DEC-017) */
+  --sh-leading-display-1: 58px; --sh-leading-display-2: 48px; --sh-leading-label-1: 18px;
+  /* weights: Heading=Medium 500; Button/Body/Caption=Regular 400 (Figma). letter-spacing 0 everywhere (DEC-020) */
+  --sh-tracking-default: 0; --sh-tracking-label: 0; /* label tracking set to 0.04em only under :lang(en) */
+
+  /* ---- ELEVATION / Z-INDEX / OVERLAY — F8/DEC-025 -------------------------- */
+  --sh-shadow-0: none;
+  --sh-shadow-sm: 0 1px 2px rgba(25,25,25,0.06);
+  --sh-shadow-md: 0 2px 8px rgba(25,25,25,0.08);
+  --sh-shadow-lg: 0 8px 24px rgba(25,25,25,0.10);
+  --sh-shadow-xl: 0 16px 48px rgba(25,25,25,0.12);
+  --sh-z-base: 0; --sh-z-dropdown: 1000; --sh-z-sticky: 1020; --sh-z-fixed: 1030;
+  --sh-z-modal-backdrop: 1040; --sh-z-modal: 1050; --sh-z-popover: 1060; --sh-z-tooltip: 1070; --sh-z-toast: 1080;
+  --sh-blur-sm: 4px; --sh-blur-md: 8px; --sh-blur-lg: 16px;
+
+  /* ---- MOTION — F9/DEC-026 ------------------------------------------------- */
+  --sh-duration-instant: 0ms; --sh-duration-fast: 120ms; --sh-duration-base: 200ms;
+  --sh-duration-moderate: 280ms; --sh-duration-slow: 400ms;
+  --sh-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sh-ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --sh-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --sh-ease-emphasized: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- SIZING & BREAKPOINTS — F5/F6 (DEC-023) ----------------------------- */
+  --sh-control-sm: 32px; --sh-control-md: 40px; --sh-control-lg: 48px; --sh-target-min: 44px;
+  --sh-icon-sm: 16px; --sh-icon-md: 20px; --sh-icon-md-lg: 24px; --sh-icon-lg: 32px;
+  --sh-avatar-xs: 24px; --sh-avatar-sm: 32px; --sh-avatar-md: 40px; --sh-avatar-lg: 48px; --sh-avatar-xl: 64px;
+  --sh-bp-sm: 600px; --sh-bp-md: 960px; --sh-bp-lg: 1280px; --sh-bp-xl: 1920px;
+  --sh-layout-sidebar: 256px; --sh-container-max: 1224px; --sh-container-form: 1024px; --sh-grid-gutter: var(--sh-space-16);
+
+  /* ---- FOCUS RING — F12/DEC-029 ------------------------------------------- */
+  --sh-focus-ring-width: 2px; --sh-focus-ring-offset: 2px; --sh-focus-ring-style: solid;
+
+  /* ---- DATA-VIZ — F2 (DEC-015/016/031) ------------------------------------ */
+  /* categorical (brand-anchored, CVD-safe) */
+  --sh-dataviz-cat-1: #FF5C2F; --sh-dataviz-cat-2: #0072B2; --sh-dataviz-cat-3: #009E73; --sh-dataviz-cat-4: #56B4E9;
+  --sh-dataviz-cat-5: #CC79A7; --sh-dataviz-cat-6: #E2B400; --sh-dataviz-cat-7: #6A4C93; --sh-dataviz-cat-8: #7C7C7C;
+  /* sequential — Viridis stops */
+  --sh-dataviz-seq-1: #440154; --sh-dataviz-seq-2: #482878; --sh-dataviz-seq-3: #3E4A89; --sh-dataviz-seq-4: #31688E;
+  --sh-dataviz-seq-5: #26828E; --sh-dataviz-seq-6: #1F9E89; --sh-dataviz-seq-7: #35B779; --sh-dataviz-seq-8: #6DCD59;
+  --sh-dataviz-seq-9: #B4DE2C; --sh-dataviz-seq-10: #FDE725;
+  /* diverging — blue ↔ orange */
+  --sh-dataviz-div-low: #0072B2; --sh-dataviz-div-mid: #EEEEEE; --sh-dataviz-div-high: #FF5C2F;
+  /* semantic data (always paired with shape/sign/label — DEC-016) */
+  --sh-dataviz-positive: #4CAF50; --sh-dataviz-negative: #FF6666; --sh-dataviz-warning: #D56A32;
+  --sh-dataviz-info: #5CADF9; --sh-dataviz-data-neutral: #9A9A9A; --sh-dataviz-null: #E0E0E0;
+}

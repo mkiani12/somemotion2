@@ -1,0 +1,44 @@
+# Version control
+.git
+.gitignore
+.gitlab-ci.yml
+
+# Environment files
+.env
+.env.*
+
+# Build outputs
+**/build/
+**/out/
+**/.gradle/
+**/*.apk
+**/*.aar
+
+# Local Docker build caches (root-owned; never part of the image)
+.gradle-docker/
+.android-docker/
+.kotlin/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Keystore files
+**/*.jks
+**/*.keystore
+
+# Local properties
+local.properties
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db 

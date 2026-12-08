@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Starting-window background. Solid Shahin orange: the launch Lottie (anim_first.json)
+     paints the same brand orange, so the animation appears seamlessly over it — no white
+     flash between the system starting window and the first app frame. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="@color/orange" />
+    </item>
+</layer-list>

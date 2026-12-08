@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">SHAHIN</string>
+
+
+    <string name="no_internet_desc">You are not connected to the internet.\nPlease check your internet connection.</string>
+    <string name="no_internet_button">Retry</string>
+
+    <string name="widget_setting">Widget setting</string>
+    <string name="widget_not_set">The widget is not set yet.</string>
+    <string name="widget_not_set_button">How to set?</string>
+    <string name="widget_choose_website">Choose website to show in widget:</string>
+    <string name="widget_pick">Choose a widget to configure</string>
+    <string name="widget_unconfigured">Not configured</string>
+    <string name="widget_add">Add widget</string>
+    <string name="widget_add_desc">To add the widget, press and hold on your home screen, select "Widgets," then find "SHAHIN" in the list and drag the widget to your home screen.</string>
+    <string name="ok">OK</string>
+
+    <!-- Widget status / hints -->
+    <string name="widget_status_updating">Updating…</string>
+    <string name="widget_status_signed_out">Open the app to sign in</string>
+    <string name="widget_status_session_expired">Session expired — open the app</string>
+    <string name="widget_status_no_sites">No websites yet</string>
+    <string name="widget_status_offline">No internet connection</string>
+    <string name="widget_status_error">Couldn\'t load data</string>
+    <string name="widget_status_updated">Updated at %1$s</string>
+
+    <!-- Widget body labels (localized per-widget at render time) -->
+    <string name="widget_realtime">Realtime</string>
+    <string name="widget_yesterday">Yesterday</string>
+    <string name="widget_today">Today</string>
+
+    <!-- Widget configuration -->
+    <string name="widget_preview">Preview</string>
+    <string name="widget_section_website">Website</string>
+    <string name="widget_sites_empty">No website is linked to this account yet.</string>
+    <string name="widget_sites_error">Couldn\'t load your websites. Check your connection and try again.</string>
+    <string name="widget_theme">Theme</string>
+    <string name="widget_language">Language</string>
+    <string name="widget_opacity">Background opacity</string>
+    <string name="system">System</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="persian">فارسی</string>
+    <string name="english">English</string>
+
+    <string name="intro_start_button">Get Started</string>
+    <string name="intro_skip_button">Skip</string>
+
+    <string name="intro_title_1">Reliable infrastructure, always-on access</string>
+    <string name="intro_title_2">Sustainable analytics for your business future</string>
+    <string name="intro_title_3">Precise insights, in the blink of an eye</string>
+
+    <string name="intro_desc_1">Experience uninterrupted analytics with our robust infrastructure</string>
+    <string name="intro_desc_2">Track your growth, understand your audience, and make data-driven decisions for long-term success</string>
+    <string name="intro_desc_3">Shahin provides the precise insights you need to optimize your strategy</string>
+
+    <string name="webview_outdated_title">Update Android System WebView</string>
+    <string name="webview_outdated_desc">Your device\'s System WebView is outdated, so Shahin can\'t run properly. Please update it from your app store and reopen the app.</string>
+    <string name="webview_outdated_update">Update</string>
+    <string name="webview_outdated_later">Not now</string>
+    <string name="billing_gateway_blocked">Payments are not available in this version of the app.</string>
+</resources>

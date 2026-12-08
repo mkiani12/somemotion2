@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr_oneui_page">
+
+        <FrameLayout
+            android:id="@+id/statusBarBackground"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="?attr_oneui_page"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- One UI settings shell: large centered title that collapses into a pinned
+             toolbar as the grouped cards scroll underneath. -->
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/statusBarBackground">
+
+            <com.google.android.material.appbar.AppBarLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr_oneui_page"
+                app:elevation="0dp"
+                app:liftOnScroll="false">
+
+                <com.google.android.material.appbar.CollapsingToolbarLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="170dp"
+                    app:collapsedTitleTextAppearance="@style/TextAppearance.OneUi.TitleCollapsed"
+                    app:contentScrim="?attr_oneui_page"
+                    app:expandedTitleGravity="center_horizontal|bottom"
+                    app:expandedTitleMarginBottom="28dp"
+                    app:expandedTitleTextAppearance="@style/TextAppearance.OneUi.TitleExpanded"
+                    app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+                    app:title="@string/widget_setting">
+
+                    <!-- Forced LTR: Toolbar's RTL custom-view layout is inconsistent across
+                         platform versions (both icons can pile on one side). The icon sides
+                         are assigned physically in code per app locale instead. -->
+                    <com.google.android.material.appbar.MaterialToolbar
+                        android:layout_width="match_parent"
+                        android:layout_height="?attr/actionBarSize"
+                        android:layoutDirection="ltr"
+                        app:contentInsetStart="0dp"
+                        app:layout_collapseMode="pin">
+
+                        <!-- rotation is set per-locale in code (LTR: points left; RTL: right) -->
+                        <ImageView
+                            android:id="@+id/iv_back"
+                            android:layout_width="45dp"
+                            android:layout_height="45dp"
+                            android:layout_gravity="start|center_vertical"
+                            android:layout_marginStart="8dp"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_back"
+                            app:tint="?attr_colorOnPrimary" />
+
+                        <ImageView
+                            android:id="@+id/iv_save"
+                            android:layout_width="45dp"
+                            android:layout_height="45dp"
+                            android:layout_gravity="end|center_vertical"
+                            android:layout_marginEnd="8dp"
+                            android:padding="10dp"
+                            app:tint="?attr_colorOnPrimary"
+                            app:srcCompat="@drawable/ic_check" />
+
+                    </com.google.android.material.appbar.MaterialToolbar>
+
+                </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:paddingBottom="32dp"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+
+                <!-- ===== Live preview ===== -->
+                <TextView
+                    style="@style/OneUiSectionLabel"
+                    android:text="@string/widget_preview" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/preview_backdrop"
+                    android:padding="16dp">
+
+                    <FrameLayout
+                        android:id="@+id/preview_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp" />
+                </FrameLayout>
+
+                <!-- ===== Not-set hint (shown only when no widget exists) ===== -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cl_not_set"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/oneui_card"
+                    android:backgroundTint="?attr_oneui_card"
+                    android:paddingStart="20dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="18dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:id="@+id/imageView3"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_report"
+                        app:layout_constraintBottom_toBottomOf="@+id/tv_not_set"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/tv_not_set"
+                        app:tint="?attr_colorOnPrimary" />
+
+                    <TextView
+                        android:id="@+id/tv_not_set"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="@string/widget_not_set"
+                        android:textColor="?attr_colorOnPrimary"
+                        android:textSize="15sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/imageView3"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/textView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/widget_not_set_button"
+                        android:textColor="@color/orange"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="@+id/tv_not_set"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_not_set" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- ===== Website ===== -->
+                <TextView
+                    style="@style/OneUiSectionLabel"
+                    android:text="@string/widget_section_website" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/oneui_card"
+                    android:backgroundTint="?attr_oneui_card"
+                    android:minHeight="64dp"
+                    android:paddingStart="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="10dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/textInputLayout"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/oneui_field"
+                        android:backgroundTint="?attr_oneui_field"
+                        android:textColorHint="?attr_colorOnPrimary"
+                        android:visibility="invisible"
+                        app:boxBackgroundColor="@color/transparent"
+                        app:boxBackgroundMode="filled"
+                        app:boxCollapsedPaddingTop="0dp"
+                        app:boxStrokeColor="@color/transparent"
+                        app:boxStrokeWidth="0dp"
+                        app:boxStrokeWidthFocused="0dp"
+                        app:endIconTint="?attr_colorOnPrimary"
+                        app:errorEnabled="false"
+                        app:hintEnabled="false"
+                        app:placeholderTextColor="?attr_colorOnPrimary"
+                        app:prefixTextColor="?attr_colorOnPrimary"
+                        app:suffixTextColor="?attr_colorOnPrimary"
+                        tools:visibility="visible">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/drop_sites"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@color/transparent"
+                            android:dropDownVerticalOffset="8dp"
+                            android:paddingStart="14dp"
+                            android:paddingTop="14dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="14dp"
+                            android:popupBackground="@drawable/dropdown_popup"
+                            android:textColor="?attr_colorOnPrimary"
+                            android:textSize="16sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/pb_sites"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_margin="12dp"
+                        android:indeterminate="true"
+                        app:indicatorColor="@color/orange"
+                        app:indicatorSize="34dp"
+                        app:trackCornerRadius="5dp" />
+                </FrameLayout>
+
+                <!-- Why the dropdown is empty: no session, no projects, or a failed load. -->
+                <TextView
+                    android:id="@+id/tv_sites_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:textColor="@color/orange"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    tools:text="@string/widget_sites_error" />
+
+                <!-- ===== Theme ===== -->
+                <TextView
+                    style="@style/OneUiSectionLabel"
+                    android:text="@string/widget_theme" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/oneui_card"
+                    android:backgroundTint="?attr_oneui_card"
+                    android:padding="6dp">
+
+                    <RadioGroup
+                        android:id="@+id/rg_theme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rb_theme_system"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackground"
+                            android:buttonTint="@color/orange"
+                            android:minHeight="48dp"
+                            android:paddingStart="4dp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"
+                            android:textSize="15sp"
+                            android:text="@string/system"
+                            android:textColor="?attr_colorOnPrimary" />
+
+                        <RadioButton
+                            android:id="@+id/rb_theme_light"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackground"
+                            android:buttonTint="@color/orange"
+                            android:minHeight="48dp"
+                            android:paddingStart="4dp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"
+                            android:textSize="15sp"
+                            android:text="@string/light"
+                            android:textColor="?attr_colorOnPrimary" />
+
+                        <RadioButton
+                            android:id="@+id/rb_theme_dark"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackground"
+                            android:buttonTint="@color/orange"
+                            android:minHeight="48dp"
+                            android:paddingStart="4dp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"
+                            android:textSize="15sp"
+                            android:text="@string/dark"
+                            android:textColor="?attr_colorOnPrimary" />
+                    </RadioGroup>
+                </FrameLayout>
+
+                <!-- ===== Language ===== -->
+                <TextView
+                    style="@style/OneUiSectionLabel"
+                    android:text="@string/widget_language" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/oneui_card"
+                    android:backgroundTint="?attr_oneui_card"
+                    android:minHeight="64dp"
+                    android:paddingStart="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="10dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/textInputLang"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/oneui_field"
+                        android:backgroundTint="?attr_oneui_field"
+                        android:textColorHint="?attr_colorOnPrimary"
+                        app:boxBackgroundColor="@color/transparent"
+                        app:boxBackgroundMode="filled"
+                        app:boxCollapsedPaddingTop="0dp"
+                        app:boxStrokeColor="@color/transparent"
+                        app:boxStrokeWidth="0dp"
+                        app:boxStrokeWidthFocused="0dp"
+                        app:endIconTint="?attr_colorOnPrimary"
+                        app:errorEnabled="false"
+                        app:hintEnabled="false"
+                        app:placeholderTextColor="?attr_colorOnPrimary"
+                        app:prefixTextColor="?attr_colorOnPrimary"
+                        app:suffixTextColor="?attr_colorOnPrimary">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/drop_lang"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@color/transparent"
+                            android:dropDownVerticalOffset="8dp"
+                            android:inputType="none"
+                            android:paddingStart="14dp"
+                            android:paddingTop="14dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="14dp"
+                            android:popupBackground="@drawable/dropdown_popup"
+                            android:textAlignment="viewStart"
+                            android:textColor="?attr_colorOnPrimary"
+                            android:textDirection="ltr"
+                            android:textSize="16sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </FrameLayout>
+
+                <!-- ===== Background opacity ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:letterSpacing="0"
+                        android:text="@string/widget_opacity"
+                        android:textColor="?attr_oneui_secondary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tv_opacity_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/orange"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text="100%" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/oneui_card"
+                    android:backgroundTint="?attr_oneui_card"
+                    android:paddingStart="16dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="10dp">
+
+                    <!-- One UI 7 slider: fat rounded track with a slim bar thumb. -->
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/slider_opacity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stepSize="5"
+                        android:value="100"
+                        android:valueFrom="0"
+                        android:valueTo="100"
+                        app:haloColor="@android:color/transparent"
+                        app:labelBehavior="gone"
+                        app:thumbColor="@color/white"
+                        app:thumbElevation="1dp"
+                        app:thumbHeight="26dp"
+                        app:thumbTrackGapSize="4dp"
+                        app:thumbWidth="6dp"
+                        app:trackColorActive="@color/orange"
+                        app:trackColorInactive="?attr_oneui_field"
+                        app:trackHeight="18dp"
+                        app:trackStopIndicatorSize="0dp" />
+                </FrameLayout>
+
+            </LinearLayout>
+
+            </androidx.core.widget.NestedScrollView>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

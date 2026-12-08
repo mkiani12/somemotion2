@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 31+ renders its own splash and ignores windowBackground for the starting
+         window — paint the system splash the same seamless brand orange. -->
+    <style name="Theme.Shahin.Launch" parent="Theme.Shahin.Light">
+        <item name="android:windowSplashScreenBackground">@color/orange</item>
+        <item name="android:windowBackground">@drawable/launch_screen</item>
+    </style>
+</resources>
