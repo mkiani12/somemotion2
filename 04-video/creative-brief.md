@@ -68,7 +68,8 @@ contexts, no hedging words. The PM caption uses formal «شما»; the on-screen
 
 - The app icon and the headline.
 - The post-sign-in dashboard with the same account.
-- The opened side menu with all services/dashboards.
+- The opened rail + panel drawer with every module and dashboard (see
+  `03-app/app-shell-and-menu.md`).
 - The widget settings: website, theme, language, transparency.
 - The widget on the home screen, app closed, live numbers visible.
 - The Bazaar CTA and the live URL.

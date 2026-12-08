@@ -47,8 +47,9 @@ text-to-video tool, an image-to-video tool, or a human motion designer using AI 
 > 1. 0–3 s — Headline card: app icon + «اپلیکیشن اندروید شاهین منتشر شد»; a soft orange sweep.
 > 2. 3–7 s — App opens on the post-sign-in dashboard; the same account is visible; text «همان
 >    حساب کاربری، همه سرویس‌ها».
-> 3. 7–12 s — The side menu opens and scrolls: Analytics, Performance, Search Console, SEO,
->    Project Management, Support; text «تمام پنل، در جیب شما».
+> 3. 7–12 s — The hamburger opens the rail + panel drawer; the rail shows Analytics, Performance,
+>    SEO, Projects, Support (Billing is hidden in store builds); switch modules and scroll the
+>    panel items; text «تمام پنل، در جیب شما». See `03-app/app-shell-and-menu.md`.
 > 4. 12–18 s — Widget settings: website → theme → language → transparency, one beat each; text
 >    «وب‌سایت · پوسته · زبان · شفافیت».
 > 5. 18–24 s — Add the widget; it lands on the home screen; the app closes; live/today/yesterday

@@ -20,11 +20,10 @@ the primary cut; a full English version uses the same timings (see `script-en.md
 2. **Post-sign-in screen.** Record the real app on a **demo/internal project**. The app opens on
    the dashboard; do not show the login (the scenario starts after sign-in). No real customer
    domain or phone number.
-3. **Menu.** The side menu is the web dashboard's; record it. Show the real groups: Analytics
-   (Visit, Realtime, Audience, Acquisition, Engagement, Specialized Analysis), Performance
-   (Core Web Vitals, Infrastructure & Network, Render & Interaction), Search Console, SEO (Site
-   Structure, Content Lifecycle, Action Queue), Project Management, Support. The Bazaar build
-   hides billing, so do not show a billing entry.
+3. **Menu (rail + panel).** The live sidebar is the unified rail + panel. Record it: the rail
+   shows Analytics, Performance, SEO, Projects, Support (Billing is hidden in the Bazaar build;
+   Admin is super-admin-only); the panel shows the active module's items. Switch modules to show
+   every service. The full tree is in `03-app/app-shell-and-menu.md`.
 4. **Widget settings.** This is a native screen; record it. Keep each setting on screen long
    enough to read: website, theme (system/light/dark), language (system/FA/EN), transparency.
 5. **Add the widget.** Use a clean home-screen mockup/recording; the widget is the hero. The app

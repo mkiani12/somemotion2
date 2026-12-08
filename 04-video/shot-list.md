@@ -23,7 +23,7 @@ No real customer domain, traffic number or phone number may appear in the final 
 | --- | --- | --- | --- | --- |
 | 1 | 0.0–3.0 | Headline card | `03-app/icons/launcher/mipmap-xxxhdpi/logo_launcher.png`; `01-brand/logos/design-system/logo-fa-dark.svg`; brand pattern at 8–12% | «اپلیکیشن اندروید شاهین منتشر شد» |
 | 2 | 3.0–7.0 | App opens after sign-in | Screen recording (demo project); fallback dashboard frame `03-app/screenshots/dash-shots/pages-light-fa.webp` | «همان حساب کاربری، همه سرویس‌ها» |
-| 3 | 7.0–12.0 | Side menu opens | Screen recording of the menu; do not invent items. Real groups: Analytics (Visit, Realtime, Audience, Acquisition, Engagement, Specialized Analysis), Performance, Search Console, SEO, Project Management, Support. | «تمام پنل، در جیب شما» |
+| 3 | 7.0–12.0 | Drawer opens (rail + panel) | Screen recording of the hamburger drawer; the rail shows Analytics, Performance, SEO, Projects, Support (Billing hidden in store builds); the panel shows the active module's items. Switch modules; do not invent items. See `03-app/app-shell-and-menu.md`. | «تمام پنل، در جیب شما» |
 | 4 | 12.0–18.0 | Widget settings | Screen recording of «تنظیمات ویجت»; labels: وب‌سایت، پوسته، زبان، میزان شفافیت پس‌زمینه. | «وب‌سایت · پوسته · زبان · شفافیت» |
 | 5 | 18.0–24.0 | Add widget / home screen | Screen recording of the add action and the home screen; `03-app/icons/widget_prev.jpg` as the visual reference; `03-app/icons/logo_widget.png`. | «آمار لحظه‌ای روی صفحه اصلی» |
 | 6 | 24.0–30.0 | Home screen + CTA | The same home-screen frame; CTA overlay; `01-brand/logos/design-system/logo-fa-dark.svg` small in a corner; Bazaar URL. | «دریافت از کافه‌بازار» + `cafebazaar.ir/app/live.shahin` |

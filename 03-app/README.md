@@ -66,7 +66,9 @@ Follow the five steps **in order**; the authoritative version is
 `04-video/issue-868-scenario.md`.
 
 1. Open the app; start on the screen it opens after sign-in.
-2. Open the side menu so every service and dashboard is visible.
+2. Open the hamburger; the rail shows the modules (Analytics, Performance, SEO, Projects, Support;
+   Billing is hidden in store builds) and the panel shows the active module's items. Switch
+   modules so every service is visible. The full tree is in `app-shell-and-menu.md`.
 3. Go to «تنظیمات ویجت».
 4. Set each setting one by one: **وب‌سایت**، **پوسته** (پیش‌فرض سیستم / روشن / تاریک)، **زبان**
    (پیش‌فرض سیستم / فارسی / English)، **میزان شفافیت پس‌زمینه**.
@@ -82,3 +84,14 @@ Keep real UI as real recordings/screenshots; do not let a generative model redra
 
 The app is live at **<https://cafebazaar.ir/app/live.shahin>**. The video is published as an Aparat
 link on the Media tab; the full workflow is in `04-video/bazaar-listing.md`.
+
+## Menu and shell reference
+
+The live dashboard uses the unified **rail + panel** sidebar (Analytics, Performance, SEO, Projects,
+Billing, Admin, Support), not a flat drawer. `app-shell-and-menu.md` is the source for the modules,
+items, FA/EN labels, routes and visibility rules.
+
+The approved design mocks are in `menu-redesign/`: variant B (`mobile-b-drawer.html`, the live
+mobile pattern), the responsive base (`shahin-final.html`) and the engineering spec
+(`components.html`). They are English/LTR references with synthetic project names; the live app is
+FA/EN and RTL. The video must use a real recording of the app, not the mocks.

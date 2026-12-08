@@ -88,6 +88,8 @@ The Bazaar page is **<https://cafebazaar.ir/app/live.shahin>**; the video is pub
 | `02-product/faq.md` | Public FAQ and onboarding steps. |
 | `02-product/privacy-and-security.md` | Public privacy/security claims and the no-in-app-purchase rule. |
 | `03-app/README.md` | What the app is and is not; feature truth. |
+| `03-app/app-shell-and-menu.md` | The live rail+panel menu: modules, items, FA/EN labels, routes, flags. |
+| `03-app/menu-redesign/` | Approved menu mocks (variant B drawer, responsive base, spec). |
 | `03-app/ui-copy/` | Exact FA/EN onboarding, widget and error strings. |
 | `03-app/screenshots/` | Synthetic dashboard/marketing visuals (light/dark, FA/EN). |
 | `03-app/icons/` | Launcher icon, widget logo/preview, Lottie. |

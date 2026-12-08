@@ -45,6 +45,8 @@ the full Shahin panel on your phone — and the widget is one of its features.
 ## How this pack follows it
 
 - The 30 s storyboard (`storyboard-30s.md`) is built on the five steps in order.
+- The live menu is the unified **rail + panel** sidebar; the module/item tree is in
+  `03-app/app-shell-and-menu.md`, and the approved design mocks are in `03-app/menu-redesign/`.
 - The PM caption (`pm-caption.md`) is the text that will sit below the video; its claims match the
   same five steps.
 - The AI prompt (`ai-generation-prompt.md`) requires a real screen recording of the five steps on

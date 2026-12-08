@@ -50,6 +50,8 @@ root.
 | File | Purpose |
 | --- | --- |
 | `03-app/README.md` | App truth: features, non-features, identity, source map. |
+| `03-app/app-shell-and-menu.md` | The live shell and the full rail+panel menu: FA/EN labels, routes, visibility. |
+| `03-app/menu-redesign/` | Approved final menu mocks: mobile drawer, responsive base, engineering spec. |
 | `03-app/ui-copy/onboarding-and-widget-copy.md` | Exact FA/EN intro, widget, login and error strings. |
 | `03-app/screenshots/README.md` | Screenshot library: sets, variants, synthetic-data note. |
 | `03-app/screenshots/{dash,feature,perf,seo,sr}-shots/` | Dashboard/feature screenshots (light/dark, FA/EN). |

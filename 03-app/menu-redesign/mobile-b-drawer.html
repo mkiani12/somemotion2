@@ -1,0 +1,2810 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shahin — Mobile B · Hamburger drawer (rail + panel)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      :root {
+        --brand: #ff5c2f;
+        --tint: #fff7f4;
+        --brand-bd: #ffbeac;
+        --ok: #4caf50;
+        --err: #ff6666;
+        --canvas: #f2f1ef;
+        --surface: #ffffff;
+        --surface2: #fcfcfc;
+        --hover: rgba(0, 0, 0, 0.05);
+        --n300: #e0e0e0;
+        --n400: #b8b8b8;
+        --n500: #9a9a9a;
+        --n600: #7c7c7c;
+        --n800: #4d4d4d;
+        --text: #191919;
+        --muted: #7c7c7c;
+        --bd: #eeeeee;
+        --bd2: #e0e0e0;
+        --kup-bg: #edf7ee;
+        --kup-tx: #2e7d32;
+        --kdn-bg: #fdebeb;
+        --kdn-tx: #c62828;
+        --r: 8px;
+        --rl: 12px;
+      }
+      [data-theme="dark"] {
+        --tint: rgba(255, 92, 47, 0.15);
+        --brand-bd: rgba(255, 92, 47, 0.45);
+        --canvas: #131313;
+        --surface: #1f1f1f;
+        --surface2: #191919;
+        --hover: rgba(255, 255, 255, 0.07);
+        --n300: #3a3a3a;
+        --n400: #565656;
+        --n500: #8c8c8c;
+        --n600: #a6a6a6;
+        --n800: #d2d2d2;
+        --text: #f2f2f2;
+        --muted: #9a9a9a;
+        --bd: #2c2c2c;
+        --bd2: #3a3a3a;
+        --kup-bg: rgba(76, 175, 80, 0.16);
+        --kup-tx: #7bc67e;
+        --kdn-bg: rgba(255, 102, 102, 0.16);
+        --kdn-tx: #ff8a8a;
+      }
+      body {
+        font-family:
+          "Roboto",
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--text);
+        background: var(--canvas);
+        display: flex;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-align: left;
+      }
+      .ic {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 auto;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ic-s {
+        width: 13px;
+        height: 13px;
+      }
+      /* ============ rail (tier 1) ============ */
+      .railwrap {
+        display: flex;
+        flex: 0 0 auto;
+      }
+      .rail {
+        width: 74px;
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px 8px 10px;
+        gap: 3px;
+        border-right: 1px solid var(--n300);
+      }
+      body.collapsed .rail {
+        border-right: 0;
+      }
+      .rail-logo {
+        margin-bottom: 8px;
+      }
+      .rail-logo svg {
+        width: 26px;
+        height: auto;
+        display: block;
+      }
+      .rail-proj {
+        display: none;
+        margin-bottom: 8px;
+      }
+      body.collapsed .rail-proj {
+        display: block;
+      }
+      .rail-btn {
+        width: 58px;
+        padding: 8px 2px 7px;
+        border-radius: 9px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--n600);
+        font-size: 9.5px;
+        font-weight: 500;
+        text-align: center;
+        line-height: 1.15;
+      }
+      .rail-btn:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+      .rail-btn.active {
+        background: var(--tint);
+        color: var(--brand);
+      }
+      .rail-sep {
+        width: 34px;
+        height: 1px;
+        background: var(--n300);
+        margin: 7px 0;
+      }
+      .rail-flex {
+        flex: 1;
+      }
+      .rail-collapse {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--n500);
+        margin-top: 4px;
+      }
+      .rail-collapse:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+      /* collapsed state fills the sidebar strip instead of flipping an arrow */
+      body.collapsed .rail-collapse {
+        --sb-fill: currentColor;
+        color: var(--brand);
+        background: var(--tint);
+      }
+      /* ============ panel (tier 2) ============ */
+      .panel {
+        width: 250px;
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        opacity: 1;
+        transition:
+          width 0.22s ease,
+          opacity 0.16s ease;
+      }
+      body.collapsed .panel {
+        width: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .sb-head {
+        padding: 14px 12px 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .proj-row {
+        display: flex;
+        gap: 6px;
+        align-items: stretch;
+      }
+      .switcher {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 8px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: var(--r);
+        min-width: 0;
+      }
+      .switcher:hover {
+        background: var(--hover);
+      }
+      .pavatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 700;
+        font-size: 12.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+      .pavatar.sm {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+      }
+      .sw-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.15;
+      }
+      .sw-label {
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--n500);
+      }
+      .sw-name {
+        font-weight: 500;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .switcher .caret {
+        margin-left: auto;
+        color: var(--n500);
+      }
+      .add-btn {
+        width: 40px;
+        border: 1px dashed var(--n300);
+        border-radius: var(--r);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--n600);
+      }
+      .add-btn:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+        background: var(--tint);
+      }
+      .panel-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 2px 8px 8px;
+      }
+      .sb-label {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--n500);
+        padding: 12px 8px 3px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sa-chip {
+        font-size: 8.5px;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: var(--hover);
+        color: var(--n600);
+        letter-spacing: 0.05em;
+      }
+      .pane {
+        display: none;
+      }
+      .pane.on {
+        display: block;
+      }
+      .pane-scope {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--n800);
+        padding: 12px 8px 2px;
+      }
+      .pane-scope .sq {
+        width: 8px;
+        height: 8px;
+        border-radius: 2.5px;
+        background: var(--brand);
+      }
+      .pane-scope .sq.gray {
+        background: var(--n400);
+      }
+      .pane-title {
+        font-size: 15px;
+        font-weight: 500;
+        padding: 2px 8px 8px;
+      }
+      .mini-scope {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--n800);
+        padding: 14px 8px 4px;
+        border-top: 1px solid var(--bd);
+        margin-top: 12px;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 8px;
+        border-radius: var(--r);
+        color: var(--n800);
+        cursor: pointer;
+        width: 100%;
+        position: relative;
+      }
+      .item .ic {
+        color: var(--n600);
+      }
+      .item:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+      .item.active {
+        background: var(--tint);
+        color: var(--brand);
+        font-weight: 500;
+        box-shadow: inset 0 0 0 1px var(--brand-bd);
+      }
+      .item.active .ic {
+        color: var(--brand);
+      }
+      .item.locked {
+        color: var(--n400);
+        cursor: not-allowed;
+      }
+      .item.locked:hover {
+        background: none;
+        color: var(--n400);
+      }
+      .item .lock {
+        margin-left: auto;
+        color: var(--n400);
+      }
+      .chip {
+        margin-left: auto;
+        font-size: 9px;
+        font-weight: 500;
+        padding: 1.5px 7px;
+        border-radius: 20px;
+        background: var(--tint);
+        color: var(--brand);
+        border: 1px solid var(--brand-bd);
+      }
+      .item .chip {
+        margin-left: auto;
+      }
+      .chip ~ .pin-btn {
+        margin-left: 6px;
+      }
+      .grp > .grp-toggle .caret {
+        margin-left: auto;
+        color: var(--n500);
+        transition: transform 0.18s;
+      }
+      .grp.open > .grp-toggle .caret {
+        transform: rotate(90deg);
+      }
+      .grp-kids {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.2s ease;
+      }
+      .grp.open > .grp-kids {
+        grid-template-rows: 1fr;
+      }
+      .grp-kids > div {
+        overflow: hidden;
+        min-height: 0;
+      }
+      .kids {
+        margin-left: 16px;
+        padding-left: 9px;
+        border-left: 1px solid var(--n300);
+        display: flex;
+        flex-direction: column;
+        margin-top: 1px;
+      }
+      .kids .item {
+        padding: 5px 8px;
+        font-size: 13px;
+        color: var(--n600);
+      }
+      .kids .item:hover {
+        color: var(--text);
+      }
+      .kids .item.active {
+        color: var(--brand);
+      }
+      .kids-flat {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+      }
+      .pinrec {
+        flex: 0 0 auto;
+        padding: 2px 8px 6px;
+        border-bottom: 1px solid var(--bd);
+      }
+      /* pin / personalization */
+      .pin-btn {
+        margin-left: auto;
+        opacity: 0;
+        color: var(--n400);
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+      .item:hover .pin-btn {
+        opacity: 1;
+      }
+      .pin-btn:hover {
+        background: var(--hover);
+        color: var(--n800);
+      }
+      .pin-btn.pinned {
+        opacity: 1;
+        color: var(--brand);
+      }
+      .pin-btn.pinned .ic {
+        fill: currentColor;
+      }
+      .empty-hint {
+        font-size: 11px;
+        color: var(--n500);
+        padding: 5px 9px;
+        border: 1px dashed var(--n300);
+        border-radius: var(--r);
+        margin: 2px 0 0;
+      }
+      /* usage / contextual info box */
+      .usage {
+        margin: 8px 10px 12px;
+        padding: 12px 13px;
+        background: var(--surface);
+        border: 1px solid var(--bd2);
+        border-radius: 11px;
+        font-size: 11.5px;
+      }
+      .u-head {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 500;
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+      .u-bar {
+        height: 5px;
+        border-radius: 3px;
+        background: var(--bd);
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .u-bar i {
+        display: block;
+        height: 100%;
+        width: 48%;
+        background: var(--brand);
+      }
+      .usage p {
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .usage a {
+        color: var(--brand);
+        font-weight: 500;
+      }
+      /* ============ dropdowns ============ */
+      .dd {
+        position: relative;
+      }
+      .dd-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 236px;
+        background: var(--surface);
+        border: 1px solid var(--bd2);
+        border-radius: var(--rl);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+        padding: 5px;
+        display: none;
+        z-index: 60;
+      }
+      .dd.open > .dd-menu {
+        display: block;
+      }
+      .dd-menu.right {
+        left: auto;
+        right: 0;
+      }
+      .dd-menu.side {
+        left: calc(100% + 10px);
+        top: 0;
+      }
+      .dd-search {
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid var(--bd);
+        padding: 8px 9px;
+        font: inherit;
+        font-size: 12.5px;
+        outline: 0;
+        margin-bottom: 4px;
+        background: transparent;
+        color: var(--text);
+      }
+      .dd-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 7.5px 9px;
+        border-radius: 7px;
+        color: var(--n800);
+        font-size: 13px;
+      }
+      .dd-item:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+      .dd-item .check {
+        margin-left: auto;
+        color: var(--brand);
+        visibility: hidden;
+      }
+      .dd-item.cur {
+        font-weight: 500;
+        color: var(--text);
+      }
+      .dd-item.cur .check {
+        visibility: visible;
+      }
+      .dd-sep {
+        height: 1px;
+        background: var(--bd);
+        margin: 4px 2px;
+      }
+      .dd-add {
+        color: var(--brand);
+        font-weight: 500;
+      }
+      .dd-head {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--n500);
+        padding: 7px 9px 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .theme-seg {
+        margin-left: auto;
+        display: flex;
+        background: var(--hover);
+        border-radius: 7px;
+        padding: 2px;
+      }
+      .theme-seg button {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 5px;
+        color: var(--n600);
+      }
+      .theme-seg button.on {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      }
+      /* ============ curved shell ============ */
+      .shell {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        margin: 8px 8px 8px 0;
+        background: var(--surface);
+        border: 1px solid var(--bd2);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+      }
+      /* topbar */
+      .topbar {
+        height: 54px;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 18px;
+        border-bottom: 1px solid var(--bd);
+        background: var(--surface);
+      }
+      .crumbs {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        color: var(--n500);
+        white-space: nowrap;
+      }
+      .crumbs .sep {
+        color: var(--n300);
+      }
+      .crumbs b {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .tb-spacer {
+        flex: 1;
+      }
+      .tb-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 250px;
+        background: var(--hover);
+        border: 1px solid transparent;
+        border-radius: var(--r);
+        padding: 7px 11px;
+        color: var(--n500);
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+      .tb-search:hover {
+        border-color: var(--bd2);
+      }
+      .tb-search kbd {
+        margin-left: auto;
+        font-family: inherit;
+        font-size: 10px;
+        border: 1px solid var(--bd2);
+        border-radius: 4px;
+        padding: 1px 5px;
+        color: var(--n500);
+        background: var(--surface);
+      }
+      .tb-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--n600);
+        position: relative;
+      }
+      .tb-btn:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+      .tb-dot {
+        position: absolute;
+        top: 7px;
+        right: 8px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brand);
+        border: 1.5px solid var(--surface);
+      }
+      .tb-div {
+        width: 1px;
+        height: 22px;
+        background: var(--bd);
+        margin: 0 4px;
+      }
+      .tb-user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 7px;
+        border-radius: var(--r);
+      }
+      .tb-user:hover {
+        background: var(--hover);
+      }
+      .uavatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #555;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* name and role stack with no leading between them */
+      .u-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        line-height: 1;
+      }
+      .tb-user .uname {
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1;
+      }
+      .tb-user .urole {
+        font-size: 10px;
+        color: var(--n500);
+        line-height: 1;
+      }
+      .notif {
+        width: 300px;
+      }
+      .notif-item {
+        display: flex;
+        gap: 10px;
+        padding: 9px;
+        border-radius: 7px;
+      }
+      .notif-item:hover {
+        background: var(--hover);
+      }
+      .notif-ic {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: var(--tint);
+        color: var(--brand);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+      .notif-item p {
+        font-size: 12px;
+        color: var(--n800);
+      }
+      .notif-item time {
+        font-size: 10.5px;
+        color: var(--n500);
+      }
+      /* content */
+      .content {
+        flex: 1;
+        overflow: auto;
+        background: var(--surface2);
+      }
+      .page {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 24px 28px 36px;
+      }
+      .page-head {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .page-head h1 {
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .page-sub {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .ph-actions {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12.5px;
+        font-weight: 500;
+        padding: 7.5px 12px;
+        border-radius: var(--r);
+        border: 1px solid var(--bd2);
+        background: var(--surface);
+        color: var(--n800);
+      }
+      .btn:hover {
+        border-color: var(--n400);
+      }
+      .btn.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      .btn.primary:hover {
+        background: #ed4e20;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--bd2);
+        border-radius: var(--rl);
+        padding: 15px 16px;
+      }
+      .kpi .klabel {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .kpi .kval {
+        font-size: 22px;
+        font-weight: 500;
+        margin-top: 6px;
+        letter-spacing: -0.01em;
+      }
+      .kdelta {
+        font-size: 11px;
+        font-weight: 500;
+        margin-top: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 20px;
+      }
+      .kdelta.up {
+        background: var(--kup-bg);
+        color: var(--kup-tx);
+      }
+      .kdelta.down {
+        background: var(--kdn-bg);
+        color: var(--kdn-tx);
+      }
+      .grid-c {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .panelcard {
+        background: var(--surface);
+        border: 1px solid var(--bd2);
+        border-radius: var(--rl);
+        padding: 18px;
+      }
+      .pc-head {
+        display: flex;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .pc-head h2 {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .pc-head .hint {
+        margin-left: auto;
+        font-size: 11px;
+        color: var(--n500);
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 170px;
+        padding-top: 6px;
+      }
+      .bars i {
+        flex: 1;
+        border-radius: 5px 5px 2px 2px;
+        background: linear-gradient(180deg, #ff8a66, var(--brand));
+        min-height: 8px;
+        opacity: 0.92;
+      }
+      .bars i:hover {
+        opacity: 1;
+      }
+      .bx {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9.5px;
+        color: var(--n500);
+        margin-top: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      th {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--n500);
+        font-weight: 500;
+        text-align: left;
+        padding: 0 10px 9px;
+        border-bottom: 1px solid var(--bd);
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid var(--bd);
+        color: var(--n800);
+      }
+      td.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      tr:hover td {
+        background: var(--hover);
+      }
+      .share {
+        height: 5px;
+        border-radius: 3px;
+        background: var(--bd);
+        position: relative;
+        min-width: 70px;
+      }
+      .share i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: 3px;
+        background: var(--brand);
+        opacity: 0.75;
+      }
+      /* footer */
+      .footer {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 42px;
+        padding: 0 18px;
+        border-top: 1px solid var(--bd);
+        background: var(--surface);
+        font-size: 11.5px;
+        color: var(--n600);
+      }
+      .f-status {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .f-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--ok);
+      }
+      .f-ver {
+        color: var(--n500);
+      }
+      .f-meter {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--n500);
+      }
+      .f-bar {
+        width: 92px;
+        height: 4px;
+        background: var(--bd);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .f-bar i {
+        display: block;
+        height: 100%;
+        width: 48%;
+        background: var(--brand);
+      }
+      .f-links {
+        margin-left: auto;
+        display: flex;
+        gap: 16px;
+      }
+      .f-links a {
+        color: var(--n600);
+      }
+      .f-links a:hover {
+        color: var(--text);
+      }
+      /* ============ command palette ============ */
+      /* opacity/visibility rather than display, so the box can transition in */
+      .cmdk {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 12vh;
+        z-index: 100;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.18s ease,
+          visibility 0.18s ease;
+      }
+      .cmdk.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .cmdk-box {
+        width: 540px;
+        max-width: 90vw;
+        background: var(--surface);
+        border: 1px solid var(--bd2);
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        overflow: hidden;
+      }
+      .cmdk-in {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 15px;
+        border-bottom: 1px solid var(--bd);
+        color: var(--n500);
+      }
+      .cmdk-in input {
+        flex: 1;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: 14.5px;
+        color: var(--text);
+      }
+      .cmdk-in kbd {
+        font-family: inherit;
+        font-size: 10px;
+        border: 1px solid var(--bd2);
+        border-radius: 4px;
+        padding: 1px 5px;
+        color: var(--n500);
+      }
+      .cmdk-list {
+        max-height: 330px;
+        overflow: auto;
+        padding: 6px;
+      }
+      .cmdk-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8.5px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: var(--n800);
+      }
+      .cmdk-item:hover,
+      .cmdk-item.sel {
+        background: var(--hover);
+        color: var(--text);
+      }
+      .cmdk-item .ic {
+        color: var(--n500);
+      }
+      .cmdk-item .mod {
+        margin-left: auto;
+        font-size: 10.5px;
+        color: var(--n500);
+      }
+      .cmdk-none {
+        padding: 16px;
+        text-align: center;
+        color: var(--n500);
+        font-size: 12.5px;
+      }
+      .cmdk-more {
+        padding: 11px 10px 7px;
+        text-align: center;
+        color: var(--n500);
+        font-size: 11.5px;
+      }
+      /* ============================================================
+   RESPONSIVE — shared layer (tablet + mobile content)
+   Variant-specific mobile navigation is appended after this.
+   ============================================================ */
+      .tbl-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+      }
+      .grid-c > *,
+      .panelcard {
+        min-width: 0;
+      }
+      .tbl-wrap table {
+        min-width: 400px;
+      }
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.44);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 80;
+      }
+      body.scrim-on .scrim {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .mob {
+        display: none;
+      }
+
+      /* ---------- TABLET: 768 – 1099 ---------- */
+      @media (max-width: 1099px) {
+        /* rail stays, panel becomes a sliding overlay above the content */
+        .rail {
+          width: 66px;
+          padding: 10px 6px 8px;
+        }
+        .rail-btn {
+          width: 54px;
+          font-size: 9px;
+          padding: 7px 2px 6px;
+        }
+        .rail-collapse {
+          display: none;
+        }
+        .railwrap {
+          position: relative;
+          z-index: 95;
+        }
+
+        .panel {
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          left: 66px;
+          width: 270px;
+          background: var(--canvas);
+          border-right: 1px solid var(--n300);
+          box-shadow: 10px 0 30px rgba(0, 0, 0, 0.13);
+          transform: translateX(-108%);
+          transition: transform 0.22s ease;
+          z-index: 90;
+          opacity: 1;
+        }
+        body.panel-open .panel {
+          transform: translateX(0);
+        }
+        /* desktop collapse class must not fight the overlay */
+        body.collapsed .panel {
+          width: 270px;
+          opacity: 1;
+          pointer-events: auto;
+        }
+        body.collapsed .rail {
+          border-right: 1px solid var(--n300);
+        }
+        body.collapsed .rail-proj {
+          display: none;
+        }
+
+        .shell {
+          margin: 8px 8px 8px 0;
+        }
+        .grid-c {
+          grid-template-columns: 1fr;
+        }
+        .page {
+          padding: 20px 22px 30px;
+        }
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .tb-search {
+          width: 190px;
+        }
+        .u-meta {
+          display: none;
+        }
+      }
+
+      /* ---------- MOBILE: ≤ 767 (content + chrome; nav is per-variant) ---------- */
+      @media (max-width: 767px) {
+        .mob {
+          display: flex;
+        }
+        .shell {
+          margin: 0;
+          border-radius: 0;
+          border: 0;
+        }
+        .content {
+          background: var(--surface2);
+        }
+        .page {
+          padding: 16px 14px 24px;
+          max-width: none;
+        }
+
+        /* topbar compressed */
+        .topbar {
+          height: 52px;
+          padding: 0 12px;
+          gap: 4px;
+        }
+        /* breadcrumb collapses to {projectName} / {pageTitle} — the module drops out */
+        .crumbs {
+          flex: 1;
+          min-width: 0;
+          gap: 6px;
+        }
+        .tb-spacer {
+          flex: 0 0 6px;
+        } /* let the breadcrumb take the free space, not the spacer */
+        .crumbs #crumb-module,
+        .crumbs #crumb-scope + .sep {
+          display: none;
+        }
+        .crumbs #crumb-scope {
+          flex: 0 1 auto;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .crumbs b {
+          font-size: 14px;
+          flex: 1 1 auto;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        /* search collapses to an icon button identical to the notification bell */
+        .tb-search {
+          width: 34px;
+          height: 34px;
+          padding: 0;
+          justify-content: center;
+          gap: 0;
+          background: transparent;
+          border-color: transparent;
+          border-radius: var(--r);
+          color: var(--n600);
+        }
+        .tb-search:hover {
+          background: var(--hover);
+          border-color: transparent;
+          color: var(--text);
+        }
+        .tb-search .ic {
+          width: 17px;
+          height: 17px;
+        }
+        .tb-search .ts-lbl,
+        .tb-search kbd {
+          display: none;
+        }
+        .tb-help,
+        .tb-div {
+          display: none;
+        }
+        .u-meta,
+        .u-caret {
+          display: none;
+        }
+        .tb-user {
+          padding: 3px;
+        }
+        .dd-menu {
+          max-width: calc(100vw - 24px);
+        }
+        .notif {
+          width: min(300px, calc(100vw - 24px));
+        }
+
+        /* page head stacks */
+        .page-head {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+          margin-bottom: 16px;
+        }
+        .page-head h1 {
+          font-size: 19px;
+        }
+        .ph-actions {
+          margin-left: 0;
+        }
+        .ph-actions .btn {
+          flex: 1;
+          justify-content: center;
+        }
+
+        /* cards */
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .kpi {
+          padding: 12px 13px;
+        }
+        .kpi .kval {
+          font-size: 19px;
+        }
+        .grid-c {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          margin-top: 10px;
+        }
+        .panelcard {
+          padding: 14px;
+        }
+        .bars {
+          height: 130px;
+          gap: 5px;
+        }
+
+        /* footer is desktop/tablet chrome — drop it entirely on mobile */
+        .footer {
+          display: none;
+        }
+
+        /* command palette becomes a bottom sheet */
+        .cmdk {
+          align-items: flex-end;
+          justify-content: stretch;
+          padding: 0;
+          height: 100dvh;
+        }
+        .cmdk-box {
+          position: relative;
+          width: 100%;
+          max-width: none;
+          border: 0;
+          border-radius: 18px 18px 0 0;
+          max-height: 82dvh;
+          display: flex;
+          flex-direction: column;
+          padding-bottom: env(safe-area-inset-bottom);
+          box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.24);
+          transform: translateY(100%);
+          transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .cmdk.open .cmdk-box {
+          transform: translateY(0);
+        }
+        .cmdk-box::before {
+          content: "";
+          position: absolute;
+          top: 8px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 38px;
+          height: 4px;
+          border-radius: 2px;
+          background: var(--n300);
+        }
+        .cmdk-in {
+          padding: 22px 15px 13px;
+        }
+        .cmdk-in kbd {
+          display: none;
+        }
+        .cmdk-list {
+          max-height: none;
+          flex: 1;
+          padding-bottom: 10px;
+        }
+        .cmdk-item {
+          padding: 11px 10px;
+        }
+      }
+
+      /* ============================================================
+   VARIANT B — mobile: hamburger opens the whole two-tier drawer
+   ============================================================ */
+      .mburger {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        .mburger {
+          display: flex;
+        }
+
+        /* rail + panel slide in together, keeping the desktop mental model */
+        .railwrap {
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 90;
+          background: var(--canvas);
+          width: min(calc(100vw - 44px), 330px);
+          box-shadow: 8px 0 34px rgba(0, 0, 0, 0.24);
+          transform: translateX(-102%);
+          transition: transform 0.24s ease;
+        }
+        body.drawer-open .railwrap {
+          transform: translateX(0);
+        }
+        .rail {
+          width: 64px;
+          padding: 12px 5px 10px;
+          border-right: 1px solid var(--n300);
+        }
+        .rail-btn {
+          width: 54px;
+          font-size: 9px;
+        }
+        .rail-collapse {
+          display: none;
+        }
+
+        .panel {
+          position: static;
+          flex: 1;
+          width: auto;
+          min-width: 0;
+          transform: none;
+          box-shadow: none;
+          background: transparent;
+          border-right: 0;
+          opacity: 1;
+          pointer-events: auto;
+        }
+        body.collapsed .panel {
+          width: auto;
+          opacity: 1;
+          pointer-events: auto;
+        }
+        body.collapsed .rail {
+          border-right: 1px solid var(--n300);
+        }
+        body.collapsed .rail-proj {
+          display: none;
+        }
+
+        .item {
+          padding: 9px 8px;
+        } /* touch targets */
+        .kids .item {
+          padding: 8px 8px;
+        }
+        .pin-btn {
+          opacity: 1;
+        } /* no hover on touch */
+        .usage {
+          margin: 8px 8px 10px;
+          padding: 10px 11px;
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--n300);
+        border-radius: 5px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- icon sprite -->
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path
+          d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12Z"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24">
+        <path d="M13 2 4.7 13.6h6.3L10 22l8.3-11.6h-6.3L13 2Z" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8.2" r="3.4" />
+        <path d="M2.8 19.6c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6" />
+        <path d="M15.4 5.2a3.4 3.4 0 0 1 0 6" />
+        <path d="M17.8 14.3c2.5.6 4 2.4 4 5.3" />
+      </symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24">
+        <path d="M3 17l5.8-5.8 3.8 3.8L20 7.6" />
+        <path d="M14.8 7.3H20v5.2" />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect x="3" y="4.6" width="18" height="12.4" rx="1.6" />
+        <path d="M9 20.6h6M12 17v3.6" />
+      </symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24">
+        <path d="M12 15.2l3.4-3.4" />
+        <path d="M4.6 18.2a8.8 8.8 0 1 1 14.8 0" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.6" />
+        <path d="M15.9 15.9 21 21" />
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.8" />
+        <path d="M15.2 8.8l-1.9 4.5-4.5 1.9 1.9-4.5z" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="M12 2.8 21 7.6l-9 4.8-9-4.8z" />
+        <path d="M3.6 12.4 12 16.9l8.4-4.5" />
+        <path d="M3.6 16.6 12 21.1l8.4-4.5" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path
+          d="M12 2.8l7.2 2.9v5.5c0 4.6-3.1 8.4-7.2 9.9-4.1-1.5-7.2-5.3-7.2-9.9V5.7z"
+        />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.1" />
+        <path
+          d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8M5.4 5.4l2 2M16.6 16.6l2 2M18.6 5.4l-2 2M7.4 16.6l-2 2"
+        />
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15.8" r="3.6" />
+        <path d="M10.6 13.2 20.6 3.2M16.4 7.4l3 3" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path
+          d="M3 6.2c0-.8.6-1.4 1.4-1.4h4.4l2.1 2.6h8.7c.8 0 1.4.6 1.4 1.4v9.4c0 .8-.6 1.4-1.4 1.4H4.4c-.8 0-1.4-.6-1.4-1.4z"
+        />
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 24 24">
+        <rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2" />
+        <path d="M2.6 10.2h18.8" />
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24">
+        <path d="M6.2 3h11.6v18l-1.9-1.5-1.9 1.5-2-1.5-2 1.5-1.9-1.5L6.2 21z" />
+        <path d="M9.4 8.2h5.2M9.4 12h5.2" />
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24">
+        <path d="M6.8 7.4h13.6l-3.4-3.4" />
+        <path d="M17.2 16.6H3.6L7 20" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path
+          d="M8.4 6.2H21M8.4 12H21M8.4 17.8H21M3.4 6.2h.01M3.4 12h.01M3.4 17.8h.01"
+        />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M3.6 6.6h16.8M3.6 12h16.8M3.6 17.4h16.8" />
+      </symbol>
+      <symbol id="i-history" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.8" />
+        <path d="M12 7.4V12l3.1 1.9" />
+      </symbol>
+      <symbol id="i-lifebuoy" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.8" />
+        <circle cx="12" cy="12" r="3.6" />
+        <path
+          d="M5.8 5.8l3.7 3.7M14.5 14.5l3.7 3.7M18.2 5.8l-3.7 3.7M9.5 14.5l-3.7 3.7"
+        />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path
+          d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 4.8 1.9 5.9 1.9 5.9H4.3s1.9-1.1 1.9-5.9"
+        />
+        <path d="M10.4 19.6a1.9 1.9 0 0 0 3.2 0" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.8" />
+        <path d="M9.6 9.2A2.6 2.6 0 0 1 14.6 10c0 1.7-2.5 2-2.5 3.4" />
+        <path d="M12.1 17h.01" />
+      </symbol>
+      <symbol id="i-chev-d" viewBox="0 0 24 24">
+        <path d="M6.6 9.6 12 15l5.4-5.4" />
+      </symbol>
+      <symbol id="i-chev-r" viewBox="0 0 24 24">
+        <path d="M9.6 6.6 15 12l-5.4 5.4" />
+      </symbol>
+      <symbol id="i-chev-l" viewBox="0 0 24 24">
+        <path d="M14.4 6.6 9 12l5.4 5.4" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5.4v13.2M5.4 12h13.2" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5.6" y="10.8" width="12.8" height="9" rx="1.6" />
+        <path d="M8.6 10.8V7.8a3.4 3.4 0 0 1 6.8 0v3" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M6.4 20V10.6M12 20V4M17.6 20v-5.8" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.8" />
+        <path d="M3.2 12h17.6" />
+        <path
+          d="M12 3.2c2.6 2.4 3.9 5.4 3.9 8.8s-1.3 6.4-3.9 8.8C9.4 18.4 8.1 15.4 8.1 12s1.3-6.4 3.9-8.8"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.6l4.2 4.2L19 7" />
+      </symbol>
+      <symbol id="i-out" viewBox="0 0 24 24">
+        <path
+          d="M9.4 21H5.6A1.6 1.6 0 0 1 4 19.4V4.6A1.6 1.6 0 0 1 5.6 3h3.8"
+        />
+        <path d="M16 16.6 20.6 12 16 7.4M20.6 12H10" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3.4v11.2M7.4 10.4 12 15l4.6-4.6M4.6 20.6h14.8" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path
+          d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
+        />
+        <path d="M14 3v5h5M9.5 12.5h5M9.5 16h5" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 16.8V22" />
+        <path d="M7.2 3.6h9.6L15.6 10l3 2.9v1.5H5.4v-1.5l3-2.9z" />
+      </symbol>
+      <!-- sidebar-simple. The strip fills via --sb-fill, which custom properties
+           carry into the <use> shadow tree; see body.collapsed .rail-collapse -->
+      <symbol id="i-sidebar" viewBox="0 0 24 24">
+        <path
+          d="M6 4.2h3.6v15.6H6a2.4 2.4 0 0 1-2.4-2.4V6.6A2.4 2.4 0 0 1 6 4.2z"
+          fill="var(--sb-fill, none)"
+          stroke="none"
+        />
+        <rect x="3.6" y="4.2" width="16.8" height="15.6" rx="2.4" />
+        <path d="M9.6 4.2v15.6" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10z" />
+      </symbol>
+    </svg>
+
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ TIER 1 + TIER 2: rail + panel, flat on the canvas ============ -->
+    <div class="railwrap">
+      <div class="rail">
+        <div class="rail-logo" title="Shahin">
+          <svg
+            viewBox="0 0 70 56"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M31.0889 36.6231H37.1924V23.6524H47.4668C51.7547 23.6525 55.699 25.998 57.7461 29.7657L59.8135 33.5703H56.9668C43.2757 33.5703 30.1155 42.717 24.958 55.3994L32.0791 55.4082C36.6183 45.8418 46.2851 39.6748 56.9668 39.6748H70L63.1094 26.8516C59.9942 21.1182 53.9919 17.548 47.4668 17.5479H37.1924V10.6817C37.1924 8.43433 35.3704 6.61234 33.123 6.61234H31.0889V36.6231ZM15.8291 36.6231H21.9326V4.57816C21.9326 2.05 19.8836 0.000191 17.3555 3.05176e-05H15.8291V36.6231ZM0.569336 36.6231H6.67285V25.1856C6.67285 22.6573 4.62299 20.6075 2.09473 20.6075H0.569336V36.6231Z"
+              fill="#FF5C2F"
+            />
+          </svg>
+        </div>
+        <div class="dd rail-proj">
+          <button class="dd-trigger" title="Switch project">
+            <span class="pavatar sm proj-letter">E</span>
+          </button>
+          <div class="dd-menu side">
+            <div class="dd-head">Project</div>
+            <button class="dd-item proj-opt cur" data-proj="Example Site">
+              Example Site<svg class="ic ic-s check"><use href="#i-check" /></svg>
+            </button>
+            <button class="dd-item proj-opt" data-proj="Example Shop">
+              Example Shop<svg class="ic ic-s check"><use href="#i-check" /></svg>
+            </button>
+            <button class="dd-item proj-opt" data-proj="Example News">
+              Example News<svg class="ic ic-s check"><use href="#i-check" /></svg>
+            </button>
+            <button class="dd-item proj-opt" data-proj="Example Blog">
+              Example Blog<svg class="ic ic-s check"><use href="#i-check" /></svg>
+            </button>
+            <div class="dd-sep"></div>
+            <button class="dd-item dd-add">
+              <svg class="ic ic-s"><use href="#i-plus" /></svg>Add New Project
+            </button>
+          </div>
+        </div>
+        <button class="rail-btn active" data-mod="analytics">
+          <svg class="ic"><use href="#i-chart" /></svg><span>Analytics</span>
+        </button>
+        <button class="rail-btn" data-mod="performance">
+          <svg class="ic"><use href="#i-gauge" /></svg><span>Performance</span>
+        </button>
+        <button class="rail-btn" data-mod="seo">
+          <svg class="ic"><use href="#i-globe" /></svg><span>SEO</span>
+        </button>
+        <button class="rail-btn" data-mod="projects">
+          <svg class="ic"><use href="#i-folder" /></svg><span>Projects</span>
+        </button>
+        <div class="rail-sep"></div>
+        <button class="rail-btn" data-mod="billing">
+          <svg class="ic"><use href="#i-card" /></svg><span>Billing</span>
+        </button>
+        <button class="rail-btn" data-mod="admin">
+          <svg class="ic"><use href="#i-shield" /></svg><span>Admin</span>
+        </button>
+        <div class="rail-flex"></div>
+        <button class="rail-btn" data-mod="support">
+          <svg class="ic"><use href="#i-lifebuoy" /></svg><span>Support</span>
+        </button>
+        <button class="rail-collapse" id="collapse" title="Collapse panel">
+          <svg class="ic"><use href="#i-sidebar" /></svg>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="sb-head">
+          <div class="proj-row">
+            <div class="dd" style="flex: 1; min-width: 0">
+              <button class="switcher dd-trigger">
+                <span class="pavatar proj-letter">E</span>
+                <span class="sw-text"
+                  ><span class="sw-label">Project</span
+                  ><span class="sw-name">Example Site</span></span
+                >
+                <svg class="ic ic-s caret"><use href="#i-chev-d" /></svg>
+              </button>
+              <div class="dd-menu">
+                <input class="dd-search" placeholder="Search projects…" />
+                <button class="dd-item proj-opt cur" data-proj="Example Site">
+                  Example Site<svg class="ic ic-s check">
+                    <use href="#i-check" />
+                  </svg>
+                </button>
+                <button class="dd-item proj-opt" data-proj="Example Shop">
+                  Example Shop<svg class="ic ic-s check">
+                    <use href="#i-check" />
+                  </svg>
+                </button>
+                <button class="dd-item proj-opt" data-proj="Example News">
+                  Example News<svg class="ic ic-s check"><use href="#i-check" /></svg>
+                </button>
+                <button class="dd-item proj-opt" data-proj="Example Blog">
+                  Example Blog<svg class="ic ic-s check">
+                    <use href="#i-check" />
+                  </svg>
+                </button>
+                <div class="dd-sep"></div>
+                <button class="dd-item dd-add">
+                  <svg class="ic ic-s"><use href="#i-plus" /></svg>Add New
+                  Project
+                </button>
+              </div>
+            </div>
+            <button class="add-btn" title="Add new project">
+              <svg class="ic"><use href="#i-plus" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- PERSONALIZATION — sits under the project switcher, above the module
+             submenus, with a rule separating it from them -->
+        <div class="pinrec">
+          <div class="grp">
+            <button class="item grp-toggle">
+              <svg class="ic"><use href="#i-pin" /></svg>Pinned<svg
+                class="ic ic-s caret"
+              >
+                <use href="#i-chev-r" />
+              </svg>
+            </button>
+            <div class="grp-kids">
+              <div><div id="pinned" class="kids kids-flat"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-scroll">
+          <!-- ANALYTICS -->
+          <section class="pane on" data-pane="analytics">
+            <div class="pane-title">Analytics</div>
+            <a
+              class="item active"
+              data-page="Overview"
+              data-module="Analytics"
+              data-pinid="overview"
+              data-icon="eye"
+              ><svg class="ic"><use href="#i-eye" /></svg>Overview<button
+                class="pin-btn"
+                title="Pin"
+              >
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Realtime Statistics"
+              data-module="Analytics"
+              data-pinid="realtime"
+              data-icon="zap"
+              ><svg class="ic"><use href="#i-zap" /></svg>Realtime
+              Statistics<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <div class="grp">
+              <button class="item grp-toggle">
+                <svg class="ic"><use href="#i-users" /></svg>Audience
+                Insight<svg class="ic ic-s caret"><use href="#i-chev-r" /></svg>
+              </button>
+              <div class="grp-kids">
+                <div>
+                  <div class="kids">
+                    <a
+                      class="item"
+                      data-page="Demographics"
+                      data-module="Analytics"
+                      data-pinid="demographics"
+                      data-icon="users"
+                      >Demographics<button class="pin-btn" title="Pin">
+                        <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+                    ></a>
+                    <a
+                      class="item"
+                      data-page="Technology"
+                      data-module="Analytics"
+                      data-pinid="technology"
+                      data-icon="users"
+                      >Technology<button class="pin-btn" title="Pin">
+                        <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grp">
+              <button class="item grp-toggle">
+                <svg class="ic"><use href="#i-trend" /></svg>Acquisition
+                Analysis<svg class="ic ic-s caret">
+                  <use href="#i-chev-r" />
+                </svg>
+              </button>
+              <div class="grp-kids">
+                <div>
+                  <div class="kids">
+                    <a
+                      class="item"
+                      data-page="Channels"
+                      data-module="Analytics"
+                      data-pinid="channels"
+                      data-icon="trend"
+                      >Channels<button class="pin-btn" title="Pin">
+                        <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+                    ></a>
+                    <a
+                      class="item"
+                      data-page="Campaigns"
+                      data-module="Analytics"
+                      data-pinid="campaigns"
+                      data-icon="trend"
+                      >Campaigns<button class="pin-btn" title="Pin">
+                        <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grp open">
+              <button class="item grp-toggle">
+                <svg class="ic"><use href="#i-activity" /></svg>Engagement<svg
+                  class="ic ic-s caret"
+                >
+                  <use href="#i-chev-r" />
+                </svg>
+              </button>
+              <div class="grp-kids">
+                <div>
+                  <div class="kids">
+                    <div class="grp">
+                      <button class="item grp-toggle">
+                        Content<svg class="ic ic-s caret">
+                          <use href="#i-chev-r" />
+                        </svg>
+                      </button>
+                      <div class="grp-kids">
+                        <div>
+                          <div class="kids">
+                            <a
+                              class="item"
+                              data-page="Pages"
+                              data-module="Analytics"
+                              data-pinid="pages"
+                              data-icon="activity"
+                              >Pages<button class="pin-btn" title="Pin">
+                                <svg class="ic ic-s">
+                                  <use href="#i-pin" />
+                                </svg></button
+                            ></a>
+                            <a
+                              class="item"
+                              data-page="Tags"
+                              data-module="Analytics"
+                              data-pinid="tags"
+                              data-icon="activity"
+                              >Tags<button class="pin-btn" title="Pin">
+                                <svg class="ic ic-s">
+                                  <use href="#i-pin" />
+                                </svg></button
+                            ></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="grp">
+                      <button class="item grp-toggle">
+                        Behavior<svg class="ic ic-s caret">
+                          <use href="#i-chev-r" />
+                        </svg>
+                      </button>
+                      <div class="grp-kids">
+                        <div>
+                          <div class="kids">
+                            <a
+                              class="item"
+                              data-page="User Activity Patterns"
+                              data-module="Analytics"
+                              data-pinid="uap"
+                              data-icon="activity"
+                              >User Activity Patterns<button
+                                class="pin-btn"
+                                title="Pin"
+                              >
+                                <svg class="ic ic-s">
+                                  <use href="#i-pin" />
+                                </svg></button
+                            ></a>
+                            <a
+                              class="item"
+                              data-page="User Journey"
+                              data-module="Analytics"
+                              data-pinid="user-journey"
+                              data-icon="activity"
+                              >User Journey<button class="pin-btn" title="Pin">
+                                <svg class="ic ic-s">
+                                  <use href="#i-pin" />
+                                </svg></button
+                            ></a>
+                            <span
+                              class="item locked"
+                              title="Available on higher plans"
+                              >Session Replay<svg class="ic ic-s lock">
+                                <use href="#i-lock" /></svg
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a
+              class="item"
+              data-page="Kiosk Mode Setting"
+              data-module="Analytics"
+              data-pinid="kiosk"
+              data-icon="monitor"
+              ><svg class="ic"><use href="#i-monitor" /></svg>Kiosk Mode
+              Setting<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+          </section>
+
+          <!-- PERFORMANCE -->
+          <section class="pane" data-pane="performance">
+            <div class="pane-title">Performance</div>
+            <a
+              class="item"
+              data-page="Core Web Vitals"
+              data-module="Performance"
+              data-pinid="core-web-vitals"
+              data-icon="gauge"
+              ><svg class="ic"><use href="#i-gauge" /></svg>Core Web
+              Vitals<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+          </section>
+
+          <!-- SEO -->
+          <section class="pane" data-pane="seo">
+            <div class="pane-title">SEO</div>
+            <a
+              class="item"
+              data-page="Search Results"
+              data-module="SEO"
+              data-pinid="search-results"
+              data-icon="search"
+              ><svg class="ic"><use href="#i-search" /></svg>Search
+              Results<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Discover"
+              data-module="SEO"
+              data-pinid="discover"
+              data-icon="compass"
+              ><svg class="ic"><use href="#i-compass" /></svg>Discover<span
+                class="chip"
+                >New</span
+              ><button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Site Structure Analytics"
+              data-module="SEO"
+              data-pinid="site-structure"
+              data-icon="layers"
+              ><svg class="ic"><use href="#i-layers" /></svg>Site Structure
+              Analytics<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Content Stability States"
+              data-module="SEO"
+              data-pinid="content-stability"
+              data-icon="shield"
+              ><svg class="ic"><use href="#i-shield" /></svg>Content Stability
+              States<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+          </section>
+
+          <!-- PROJECTS -->
+          <section class="pane" data-pane="projects">
+            <div class="pane-title">Projects</div>
+            <a
+              class="item"
+              data-page="Project Settings"
+              data-module="Projects"
+              data-pinid="project-settings"
+              data-icon="settings"
+              ><svg class="ic"><use href="#i-settings" /></svg>Project
+              Settings<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Members &amp; Access"
+              data-module="Projects"
+              data-pinid="members-access"
+              data-icon="key"
+              ><svg class="ic"><use href="#i-key" /></svg>Members &amp;
+              Access<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <div class="mini-scope"><span class="sq gray"></span>Account</div>
+            <a
+              class="item"
+              data-page="Project List"
+              data-module="Projects"
+              data-scope="A"
+              data-pinid="project-list"
+              data-icon="folder"
+              ><svg class="ic"><use href="#i-folder" /></svg>Project List<button
+                class="pin-btn"
+                title="Pin"
+              >
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+          </section>
+
+          <!-- BILLING -->
+          <section class="pane" data-pane="billing">
+            <div class="pane-title">Billing</div>
+            <a
+              class="item"
+              data-page="Subscription"
+              data-module="Billing"
+              data-scope="A"
+              data-pinid="subscription"
+              data-icon="card"
+              ><svg class="ic"><use href="#i-card" /></svg>Subscription<button
+                class="pin-btn"
+                title="Pin"
+              >
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Invoices"
+              data-module="Billing"
+              data-scope="A"
+              data-pinid="invoices"
+              data-icon="receipt"
+              ><svg class="ic"><use href="#i-receipt" /></svg>Invoices<button
+                class="pin-btn"
+                title="Pin"
+              >
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Transactions"
+              data-module="Billing"
+              data-scope="A"
+              data-pinid="transactions"
+              data-icon="swap"
+              ><svg class="ic"><use href="#i-swap" /></svg>Transactions<button
+                class="pin-btn"
+                title="Pin"
+              >
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+          </section>
+
+          <!-- ADMIN -->
+          <section class="pane" data-pane="admin">
+            <div class="pane-title">Admin</div>
+            <a
+              class="item"
+              data-page="Plans &amp; Types"
+              data-module="Admin"
+              data-scope="A"
+              data-pinid="plans-types"
+              data-icon="list"
+              ><svg class="ic"><use href="#i-list" /></svg>Plans &amp;
+              Types<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Audit Log"
+              data-module="Admin"
+              data-scope="A"
+              data-pinid="audit-log"
+              data-icon="history"
+              ><svg class="ic"><use href="#i-history" /></svg>Audit Log<button
+                class="pin-btn"
+                title="Pin"
+              >
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+          </section>
+
+          <!-- SUPPORT -->
+          <section class="pane" data-pane="support">
+            <div class="pane-title">Support</div>
+            <a
+              class="item"
+              data-page="Documentation"
+              data-module="Support"
+              data-scope="A"
+              data-pinid="documentation"
+              data-icon="file"
+              ><svg class="ic"><use href="#i-file" /></svg>Documentation<button
+                class="pin-btn"
+                title="Pin"
+              >
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+            <a
+              class="item"
+              data-page="Contact Support"
+              data-module="Support"
+              data-scope="A"
+              data-pinid="contact-support"
+              data-icon="lifebuoy"
+              ><svg class="ic"><use href="#i-lifebuoy" /></svg>Contact
+              Support<button class="pin-btn" title="Pin">
+                <svg class="ic ic-s"><use href="#i-pin" /></svg></button
+            ></a>
+          </section>
+        </div>
+
+        <!-- CONTEXTUAL INFO BOX -->
+        <div class="usage">
+          <div class="u-head">Pageview quota<span>48%</span></div>
+          <div class="u-bar"><i></i></div>
+          <p>48.2K of 100K this month</p>
+          <a href="#">Upgrade plan →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CURVED SHELL: header + content + footer ============ -->
+    <main class="shell">
+      <header class="topbar">
+        <button
+          class="tb-btn mburger"
+          id="mburger"
+          title="Menu"
+          aria-label="Open navigation"
+        >
+          <svg class="ic"><use href="#i-menu" /></svg>
+        </button>
+        <nav class="crumbs">
+          <span id="crumb-scope">Example Site</span><span class="sep">/</span
+          ><span id="crumb-module">Analytics</span><span class="sep">/</span
+          ><b id="crumb-page">Overview</b>
+        </nav>
+        <div class="tb-spacer"></div>
+        <button class="tb-search" id="open-cmdk">
+          <svg class="ic ic-s"><use href="#i-search" /></svg
+          ><span class="ts-lbl">Search Shahin…</span><kbd>⌘K</kbd>
+        </button>
+        <div class="dd">
+          <button class="tb-btn dd-trigger" title="Notifications">
+            <svg class="ic"><use href="#i-bell" /></svg
+            ><span class="tb-dot"></span>
+          </button>
+          <div class="dd-menu right notif">
+            <div class="dd-head">Notifications</div>
+            <div class="notif-item">
+              <span class="notif-ic"
+                ><svg class="ic ic-s"><use href="#i-gauge" /></svg
+              ></span>
+              <div>
+                <p><b>Core Web Vitals</b> dropped on 3 pages of Example Site.</p>
+                <time>25 min ago</time>
+              </div>
+            </div>
+            <div class="notif-item">
+              <span class="notif-ic"
+                ><svg class="ic ic-s"><use href="#i-receipt" /></svg
+              ></span>
+              <div>
+                <p>Invoice <b>#INV-2093</b> for July is ready.</p>
+                <time>2 h ago</time>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="tb-btn tb-help" title="Help">
+          <svg class="ic"><use href="#i-help" /></svg>
+        </button>
+        <div class="tb-div"></div>
+        <div class="dd">
+          <button class="tb-user dd-trigger">
+            <span class="uavatar">SA</span
+            ><span class="u-meta"
+              ><span class="uname">Sara Ahmadi</span><span class="urole"
+                >Super Admin</span
+              ></span
+            ><svg class="ic ic-s u-caret" style="color: var(--n500)">
+              <use href="#i-chev-d" />
+            </svg>
+          </button>
+          <div class="dd-menu right" style="min-width: 260px">
+            <button class="dd-item">
+              <svg class="ic ic-s"><use href="#i-users" /></svg>Profile
+            </button>
+            <button class="dd-item">
+              <svg class="ic ic-s"><use href="#i-settings" /></svg>Account
+              settings
+            </button>
+            <div class="dd-sep"></div>
+            <div class="dd-item" style="cursor: default">
+              <svg class="ic ic-s"><use href="#i-sun" /></svg>Theme
+              <span class="theme-seg">
+                <button data-set-theme="light" class="on">
+                  <svg class="ic ic-s" style="width: 11px; height: 11px">
+                    <use href="#i-sun" />
+                  </svg>
+                </button>
+                <button data-set-theme="dark">
+                  <svg class="ic ic-s" style="width: 11px; height: 11px">
+                    <use href="#i-moon" />
+                  </svg>
+                </button>
+              </span>
+            </div>
+            <div class="dd-sep"></div>
+            <button class="dd-item" style="color: var(--err)">
+              <svg class="ic ic-s"><use href="#i-out" /></svg>Sign out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <h1 id="page-title">Overview</h1>
+              <p class="page-sub" id="page-sub">
+                Analytics · Example Site · last 30 days
+              </p>
+            </div>
+            <div class="ph-actions">
+              <button class="btn">
+                Last 30 days<svg class="ic ic-s"><use href="#i-chev-d" /></svg>
+              </button>
+              <button class="btn primary">
+                <svg class="ic ic-s"><use href="#i-download" /></svg>Export
+              </button>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <div class="klabel">Visitors</div>
+              <div class="kval">48.2K</div>
+              <span class="kdelta up"
+                ><svg class="ic ic-s"><use href="#i-trend" /></svg>+12.4%</span
+              >
+            </div>
+            <div class="kpi">
+              <div class="klabel">Page Views</div>
+              <div class="kval">187.4K</div>
+              <span class="kdelta up"
+                ><svg class="ic ic-s"><use href="#i-trend" /></svg>+8.1%</span
+              >
+            </div>
+            <div class="kpi">
+              <div class="klabel">Avg. Session</div>
+              <div class="kval">3m 24s</div>
+              <span class="kdelta down">−2.3%</span>
+            </div>
+            <div class="kpi">
+              <div class="klabel">Bounce Rate</div>
+              <div class="kval">41.2%</div>
+              <span class="kdelta up">−5.0%</span>
+            </div>
+          </div>
+          <div class="grid-c">
+            <div class="panelcard">
+              <div class="pc-head">
+                <h2>Visitors — last 14 days</h2>
+                <span class="hint">Daily</span>
+              </div>
+              <div class="bars">
+                <i style="height: 34%"></i><i style="height: 48%"></i
+                ><i style="height: 42%"></i><i style="height: 61%"></i
+                ><i style="height: 55%"></i><i style="height: 70%"></i
+                ><i style="height: 64%"></i><i style="height: 58%"></i
+                ><i style="height: 77%"></i><i style="height: 69%"></i
+                ><i style="height: 84%"></i><i style="height: 78%"></i
+                ><i style="height: 91%"></i><i style="height: 88%"></i>
+              </div>
+              <div class="bx">
+                <span>Jun 30</span><span>Jul 4</span><span>Jul 8</span
+                ><span>Jul 13</span>
+              </div>
+            </div>
+            <div class="panelcard">
+              <div class="pc-head">
+                <h2>Top Pages</h2>
+                <span class="hint">By views</span>
+              </div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Page</th>
+                      <th style="text-align: right">Views</th>
+                      <th style="width: 80px"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>/home</td>
+                      <td class="num">24,301</td>
+                      <td>
+                        <div class="share"><i style="width: 100%"></i></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>/blog/seo-checklist-2026</td>
+                      <td class="num">18,876</td>
+                      <td>
+                        <div class="share"><i style="width: 78%"></i></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>/pricing</td>
+                      <td class="num">12,440</td>
+                      <td>
+                        <div class="share"><i style="width: 51%"></i></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>/blog/core-web-vitals-guide</td>
+                      <td class="num">9,982</td>
+                      <td>
+                        <div class="share"><i style="width: 41%"></i></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>/docs/getting-started</td>
+                      <td class="num">7,551</td>
+                      <td>
+                        <div class="share"><i style="width: 31%"></i></div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span class="f-status"
+          ><span class="f-dot"></span>All systems operational</span
+        >
+        <span class="f-ver">Shahin v4.2.0</span>
+        <span class="f-meter"
+          >Pageview quota<span class="f-bar"><i></i></span>48%</span
+        >
+        <nav class="f-links">
+          <a href="#">Docs</a><a href="#">API</a><a href="#">Changelog</a
+          ><a href="#">Status</a><a href="#">Support</a>
+        </nav>
+      </footer>
+    </main>
+
+    <!-- ============ COMMAND PALETTE ============ -->
+    <div class="cmdk" id="cmdk">
+      <div class="cmdk-box">
+        <div class="cmdk-in">
+          <svg class="ic"><use href="#i-search" /></svg
+          ><input
+            id="cmdk-input"
+            placeholder="Jump to a page…"
+            autocomplete="off"
+          /><kbd>esc</kbd>
+        </div>
+        <div class="cmdk-list" id="cmdk-list"></div>
+      </div>
+    </div>
+
+    <script>
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+
+      // ----- theme (switcher lives in the account pop-up) -----
+      const THEME_KEY = "shahin-final-theme";
+      function setTheme(t) {
+        document.documentElement.dataset.theme = t;
+        try {
+          localStorage.setItem(THEME_KEY, t);
+        } catch (e) {}
+        $$("[data-set-theme]").forEach((b) =>
+          b.classList.toggle("on", b.dataset.setTheme === t),
+        );
+      }
+      $$("[data-set-theme]").forEach((b) =>
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setTheme(b.dataset.setTheme);
+        }),
+      );
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      setTheme(savedTheme === "dark" ? "dark" : "light");
+
+      // ----- dropdowns -----
+      const dds = $$(".dd");
+      dds.forEach((dd) => {
+        const t = dd.querySelector(":scope>.dd-trigger");
+        t &&
+          t.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dds.forEach((o) => {
+              if (o !== dd) o.classList.remove("open");
+            });
+            dd.classList.toggle("open");
+          });
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".dd"))
+          dds.forEach((o) => o.classList.remove("open"));
+      });
+
+      // ----- collapsible groups -----
+      $$(".grp-toggle").forEach((b) =>
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          b.parentElement.classList.toggle("open");
+        }),
+      );
+
+      // ----- responsive state -----
+      const mqDesktop = matchMedia("(min-width:1100px)"),
+        mqMobile = matchMedia("(max-width:767px)");
+      const isTablet = () => !mqDesktop.matches && !mqMobile.matches;
+      const scrim = $("#scrim");
+      // Each responsive variant registers a closer; closeNav() runs them all.
+      const navClosers = [
+        () => document.body.classList.remove("panel-open", "scrim-on"),
+      ];
+      function closeNav() {
+        navClosers.forEach((f) => f());
+      }
+      function openPanel() {
+        document.body.classList.add("panel-open", "scrim-on");
+      }
+      scrim.addEventListener("click", closeNav);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeNav();
+      });
+      // leaving a breakpoint must not strand an open overlay
+      [mqDesktop, mqMobile].forEach((mq) =>
+        mq.addEventListener("change", () => {
+          closeNav();
+          document.body.classList.remove("collapsed");
+        }),
+      );
+
+      // ----- rail → pane switching + collapse to icons -----
+      function showPane(name) {
+        $$(".rail-btn[data-mod]").forEach((x) =>
+          x.classList.toggle("active", x.dataset.mod === name),
+        );
+        $$(".pane").forEach((p) =>
+          p.classList.toggle("on", p.dataset.pane === name),
+        );
+        if (mqDesktop.matches) document.body.classList.remove("collapsed");
+      }
+      $$(".rail-btn[data-mod]").forEach((b) =>
+        b.addEventListener("click", () => {
+          showPane(b.dataset.mod);
+          if (isTablet()) openPanel();
+        }),
+      );
+      $("#collapse").addEventListener("click", () => {
+        if (mqDesktop.matches) document.body.classList.toggle("collapsed");
+      });
+
+      // ----- navigation → breadcrumb + page title -----
+      const cScope = $("#crumb-scope"),
+        cModule = $("#crumb-module"),
+        cPage = $("#crumb-page"),
+        pTitle = $("#page-title"),
+        pSub = $("#page-sub");
+      let project = "Example Site";
+      function navigate(el) {
+        $$(".item.active").forEach((a) => a.classList.remove("active"));
+        el.classList.add("active");
+        const isAccount = el.dataset.scope === "A";
+        cScope.textContent = isAccount ? "Account" : project;
+        cModule.textContent = el.dataset.module;
+        cPage.textContent = el.dataset.page;
+        pTitle.textContent = el.dataset.page;
+        pSub.textContent =
+          el.dataset.module +
+          " · " +
+          (isAccount ? "Account" : project + " · last 30 days");
+        if (!mqDesktop.matches) closeNav(); // picking a page dismisses the overlay nav
+      }
+      $$(".pane [data-page]").forEach((el) =>
+        el.addEventListener("click", () => navigate(el)),
+      );
+
+      // open any page by its pin-id: switch to its module pane, then select it
+      function openItem(id) {
+        const src = document.querySelector('.pane [data-pinid="' + id + '"]');
+        if (!src) return;
+        showPane(src.closest(".pane").dataset.pane);
+        navigate(src);
+      }
+
+      // ----- project switcher -----
+      $$(".proj-opt").forEach((o) =>
+        o.addEventListener("click", () => {
+          project = o.dataset.proj;
+          $$(".sw-name").forEach((n) => (n.textContent = project));
+          $$(".proj-letter").forEach((a) => (a.textContent = project[0]));
+          $$(".proj-opt").forEach((x) =>
+            x.classList.toggle("cur", x.dataset.proj === project),
+          );
+          if (cScope.textContent !== "Account") {
+            cScope.textContent = project;
+            pSub.textContent =
+              cModule.textContent + " · " + project + " · last 30 days";
+          }
+          dds.forEach((d) => d.classList.remove("open"));
+        }),
+      );
+
+      // ----- pinned (persisted) -----
+      const PINS_KEY = "shahin-final-pins";
+      let pins;
+      try {
+        pins = JSON.parse(localStorage.getItem(PINS_KEY));
+      } catch (e) {
+        pins = null;
+      }
+      if (!Array.isArray(pins)) pins = ["core-web-vitals", "search-results"];
+      const pinnedBox = $("#pinned");
+      function savePins() {
+        try {
+          localStorage.setItem(PINS_KEY, JSON.stringify(pins));
+        } catch (e) {}
+      }
+      function togglePin(id) {
+        const i = pins.indexOf(id);
+        if (i > -1) pins.splice(i, 1);
+        else pins.push(id);
+        savePins();
+        renderPinned();
+      }
+      function syncPinBtns() {
+        $$(".pane [data-pinid]").forEach((el) => {
+          const b = el.querySelector(".pin-btn");
+          if (b) b.classList.toggle("pinned", pins.includes(el.dataset.pinid));
+        });
+      }
+      function renderPinned() {
+        pinnedBox.innerHTML = "";
+        if (!pins.length) {
+          pinnedBox.innerHTML =
+            '<div class="empty-hint">Hover any page and pin it here.</div>';
+          syncPinBtns();
+          return;
+        }
+        pins.forEach((id) => {
+          const src = document.querySelector('.pane [data-pinid="' + id + '"]');
+          if (!src) return;
+          const a = document.createElement("a");
+          a.className = "item";
+          a.innerHTML =
+            '<svg class="ic"><use href="#i-' +
+            src.dataset.icon +
+            '"/></svg>' +
+            src.dataset.page +
+            '<button class="pin-btn pinned" title="Unpin"><svg class="ic ic-s"><use href="#i-pin"/></svg></button>';
+          a.addEventListener("click", () => openItem(id));
+          a.querySelector(".pin-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            togglePin(id);
+          });
+          pinnedBox.appendChild(a);
+        });
+        syncPinBtns();
+      }
+      $$(".pane [data-pinid] .pin-btn").forEach((b) =>
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          togglePin(b.closest("[data-pinid]").dataset.pinid);
+        }),
+      );
+
+      renderPinned();
+
+      // ----- command palette (⌘K) -----
+      const cmdk = $("#cmdk"),
+        cmdkIn = $("#cmdk-input"),
+        cmdkList = $("#cmdk-list");
+      const PAGES = $$(".pane [data-pinid]").map((el) => ({
+        id: el.dataset.pinid,
+        page: el.dataset.page,
+        module: el.dataset.module,
+        icon: el.dataset.icon,
+      }));
+      const CMDK_MOBILE_LIMIT = 12; // the sheet shows a shortlist; typing narrows it
+      function renderCmdk(q) {
+        const t = (q || "").trim().toLowerCase();
+        const hits = PAGES.filter(
+          (p) =>
+            !t ||
+            p.page.toLowerCase().includes(t) ||
+            p.module.toLowerCase().includes(t),
+        );
+        cmdkList.innerHTML = "";
+        if (!hits.length) {
+          cmdkList.innerHTML =
+            '<div class="cmdk-none">No pages match “' + q + "”.</div>";
+          return;
+        }
+        const shown = mqMobile.matches
+          ? hits.slice(0, CMDK_MOBILE_LIMIT)
+          : hits;
+        shown.forEach((p, i) => {
+          const d = document.createElement("div");
+          d.className = "cmdk-item" + (i === 0 ? " sel" : "");
+          d.innerHTML =
+            '<svg class="ic"><use href="#i-' +
+            p.icon +
+            '"/></svg>' +
+            p.page +
+            '<span class="mod">' +
+            p.module +
+            "</span>";
+          d.addEventListener("click", () => {
+            closeCmdk();
+            openItem(p.id);
+          });
+          cmdkList.appendChild(d);
+        });
+        if (hits.length > shown.length) {
+          const more = document.createElement("div");
+          more.className = "cmdk-more";
+          more.textContent =
+            "+" +
+            (hits.length - shown.length) +
+            " more — keep typing to narrow";
+          cmdkList.appendChild(more);
+        }
+      }
+      // crossing the mobile breakpoint changes the cap, so re-render if it's open
+      mqMobile.addEventListener("change", () => {
+        if (cmdk.classList.contains("open")) renderCmdk(cmdkIn.value);
+      });
+      function openCmdk() {
+        cmdk.classList.add("open");
+        cmdkIn.value = "";
+        renderCmdk("");
+        setTimeout(() => cmdkIn.focus(), 0);
+      }
+      function closeCmdk() {
+        cmdk.classList.remove("open");
+      }
+      $("#open-cmdk").addEventListener("click", openCmdk);
+      cmdk.addEventListener("click", (e) => {
+        if (e.target === cmdk) closeCmdk();
+      });
+      cmdkIn.addEventListener("input", () => renderCmdk(cmdkIn.value));
+      cmdkIn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const first = cmdkList.querySelector(".cmdk-item");
+          if (first) first.click();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
+          e.preventDefault();
+          cmdk.classList.contains("open") ? closeCmdk() : openCmdk();
+        }
+        if (e.key === "Escape") closeCmdk();
+      });
+
+      /* ===== VARIANT B — hamburger drawer ===== */
+      navClosers.push(() => document.body.classList.remove("drawer-open"));
+      $("#mburger").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (document.body.classList.contains("drawer-open")) closeNav();
+        else document.body.classList.add("drawer-open", "scrim-on");
+      });
+    </script>
+  </body>
+</html>

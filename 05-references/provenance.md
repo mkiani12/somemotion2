@@ -16,6 +16,8 @@ deployment.
 | `02-product/services.md` | `product/product-document/Shahin-Services/Services-Document.md` |
 | `02-product/user-journeys.md` | `product/product-document/Identity-Service/User-Journey-Workflows.md` |
 | `02-product/what-is-shahin.md`, `audiences.md`, `pricing-and-plans.md`, `testimonials.md`, `faq.md`, `privacy-and-security.md`, `onboarding.md` | Public copy from `apps/front-office/app/locales/{en,fa}/index.ts`, `apps/front-office/app/utils/pricingPlans.ts`, `product/product-document/Brand-Product-Identity/Brand-Book.md`, `product/product-document/Help-Center/` |
+| `03-app/app-shell-and-menu.md` | Live sidebar components (`layout/sidebar/`, `Header.vue`, `HeaderContent.vue`, `useSidebarModules.ts`, `sidebarItem.ts`) and the FA/EN `sidebar` locale block. |
+| `03-app/menu-redesign/` | Approved design handoff `product/design-document/menu-redesign/final/` (project names replaced with synthetic ones; English/LTR mocks). |
 | `03-app/source/android/` | `client-apps/android/` (curated; see exclusions) |
 | `03-app/ui-copy/` | `client-apps/android/app/src/main/res/values/strings.xml`, `values-fa/strings.xml` |
 | `03-app/screenshots/` | `apps/front-office/public/images/{dash-shots,feature-shots,perf-shots,seo-shots,sr-shots}`, `apps/front-office/app/assets/images/*.svg` |
