@@ -65,15 +65,18 @@ root.
 | File | Purpose |
 | --- | --- |
 | `04-video/README.md` | Video plan map and read order. |
+| `04-video/issue-868-scenario.md` | Authoritative five-step scenario and 30-second DoD. |
+| `04-video/pm-caption.md` | Approved caption below the video + scene mapping + live links. |
 | `04-video/creative-brief.md` | Goal, audience, message, format, must-show/must-not. |
-| `04-video/storyboard-30s.md` | Six-shot 30–35 s storyboard with FA/EN text and VO. |
-| `04-video/storyboard-15s.md` | Three-beat 15 s vertical cut. |
-| `04-video/script-fa.md` | Persian voiceover and on-screen text by timecode. |
-| `04-video/script-en.md` | English translation/subtitles. |
-| `04-video/shot-list.md` | Exact assets per shot. |
-| `04-video/ai-generation-prompt.md` | Ready prompt for an AI video/image tool. |
-| `04-video/specs.md` | Export, aspect-ratio, audio, safe-area and accessibility specs. |
-| `04-video/bazaar-listing.md` | Bazaar media requirements, Aparat workflow, listing copy. |
+| `04-video/storyboard-30s.md` | 30-second five-step master with FA/EN text and VO. |
+| `04-video/storyboard-15s.md` | Optional 15-second social cut. |
+| `04-video/script-fa.md` | Full Persian voiceover and on-screen text by timecode. |
+| `04-video/script-en.md` | Full English voiceover and on-screen text. |
+| `04-video/shot-list.md` | Exact assets and the demo-project recording steps. |
+| `04-video/ai-generation-prompt.md` | Ready-to-use prompt for a motion video builder AI. |
+| `04-video/specs.md` | Export, aspect-ratio, audio, safe-area and multi-screen specs. |
+| `04-video/bazaar-listing.md` | Bazaar URL, Aparat workflow, listing copy and release notes. |
+| `04-video/prompt-video-dashboard.md` | Separate 1:30+ Video Analytics dashboard brief (not this video). |
 
 ## 05-references
 

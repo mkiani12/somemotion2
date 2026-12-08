@@ -16,13 +16,18 @@ licensed font binaries are deliberately excluded.
 ## Start here
 
 1. [`AGENTS.md`](./AGENTS.md) — the rules an AI agent must follow (read first).
-2. [`04-video/creative-brief.md`](./04-video/creative-brief.md) — goal, audience, message,
+2. [`04-video/issue-868-scenario.md`](./04-video/issue-868-scenario.md) — the authoritative
+   five-step scenario and the 30-second DoD.
+3. [`04-video/pm-caption.md`](./04-video/pm-caption.md) — the approved text below the video and
+   its scene mapping.
+4. [`04-video/creative-brief.md`](./04-video/creative-brief.md) — goal, audience, message,
    deliverables.
-3. [`04-video/storyboard-30s.md`](./04-video/storyboard-30s.md) and
-   [`04-video/script-fa.md`](./04-video/script-fa.md) — the shot-by-shot plan and Persian voiceover.
-4. [`04-video/ai-generation-prompt.md`](./04-video/ai-generation-prompt.md) — a ready prompt for
-   an AI video tool.
-5. [`04-video/bazaar-listing.md`](./04-video/bazaar-listing.md) — Bazaar media requirements,
+5. [`04-video/storyboard-30s.md`](./04-video/storyboard-30s.md) and
+   [`04-video/script-fa.md`](./04-video/script-fa.md) — the 30-second master and the full Persian
+   script (the full English version is `script-en.md`).
+6. [`04-video/ai-generation-prompt.md`](./04-video/ai-generation-prompt.md) — the ready-to-use
+   prompt for a motion video builder AI.
+7. [`04-video/bazaar-listing.md`](./04-video/bazaar-listing.md) — Bazaar media requirements,
    Aparat workflow and listing copy.
 
 ## What is inside
@@ -32,7 +37,7 @@ licensed font binaries are deliberately excluded.
 | `01-brand/` | Brand book, personality, UX-writing guide, exact palette, typography, motion, logos, patterns, mascot art, design tokens. |
 | `02-product/` | What Shahin is, services, audiences, pricing/plans, FAQ, privacy/security, onboarding, public testimonials. |
 | `03-app/` | Curated Android app source, UI copy, launcher/widget assets, Lottie, and synthetic public dashboard screenshots. |
-| `04-video/` | Creative brief, 30 s and 15 s storyboards, FA/EN scripts, shot list, AI prompt, export specs, Bazaar listing guide. |
+| `04-video/` | Issue-868 scenario, PM caption, creative brief, 30 s master + 15 s social cut, full FA/EN scripts, shot list, ready AI prompt, export specs, Bazaar listing guide, and a separate Video-dashboard brief. |
 | `05-references/` | Provenance, source URL list, what was reused/excluded, and the Bazaar requirements quote. |
 
 ## Source-of-truth order
@@ -45,8 +50,21 @@ When two files disagree, use this order:
 4. **App behaviour and UI copy** — `03-app/`.
 5. **Video execution** — `04-video/`.
 
+## Live links
+
+- **Cafe Bazaar app page:** <https://cafebazaar.ir/app/live.shahin> (verified live, 2026-12-08).
+- **Telegram:** <https://t.me/shahin_analytics> / `@shahin_analytics`.
+- **Website:** <https://shahin.live> · **Dashboard:** <https://my.shahin.live>.
+
 ## Important caveats
 
+- **The issue-868 cut is 30 seconds.** The primary deliverable is a 30.0 s video (hard cap) that
+  follows the five steps in order; an optional extended cut may run to 40 s. Both a full Persian
+  and a full English version are required.
+- **The video must be recorded, not generated.** The five-step app flow is real UI; record it on a
+  demo/internal project. AI is for motion/graphics only. The PM's reference recording contains
+  customer data and must not be reused.
+- **PM review before publishing.** Issue 868 requires the final file to be shared with the PM.
 - **Screenshots are synthetic.** The dashboard images under `03-app/screenshots/` come from the
   public website's marketing captures and use synthetic data. The app has no native screenshots;
   it is a WebView shell around the dashboard plus a home-screen widget.

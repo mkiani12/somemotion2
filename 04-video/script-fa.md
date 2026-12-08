@@ -1,43 +1,48 @@
-# Script — Persian (primary)
+# Script — Persian master (30 s)
+
+Full Persian version: Persian VO + Persian on-screen text. The English version is a separate full
+localization (`script-en.md`), not a subtitle track on this one.
 
 ## Voiceover
 
 | Time | Voiceover | Notes |
 | --- | --- | --- |
-| 0.0–3.0 | «پلتفرم شما، بدون نقطه کور.» | Calm, confident; a small pause before «بدون». |
-| 3.0–7.0 | «وقتی داده‌ها پراکنده‌اند، تصمیم‌گیری سخت می‌شود.» | Slightly lower energy; the problem beat. |
-| 7.0–11.0 | «شاهین را همراه داشته باشید؛ ورود ساده، با شماره موبایل.» | Warmer; the app reveal. |
-| 11.0–18.0 | «آمار لحظه‌ای، امروز و دیروز، روی صفحه اصلی گوشی شما.» | Bright, clear; the widget beat. |
-| 18.0–27.0 | «آنالیتیکس، سرعت و سئو؛ همه در یک مرجع واحد.» | Measured, three beats on the three dashboards. |
-| 27.0–35.0 | «با شاهین، پلتفرم شما نقطه کوری نخواهد داشت. همین حالا از کافه‌بازار نصب کنید.» | The promise, then a clear CTA; do not rush. |
+| 0.0–3.0 | «اپلیکیشن اندروید شاهین منتشر شد.» | Confident, warm; land on «منتشر شد». |
+| 3.0–7.0 | «با همان حساب کاربری، به همه سرویس‌ها دسترسی دارید.» | Clear; the “same account” is the point. |
+| 7.0–12.0 | «تمام داشبوردهای پنل، روی گوشی شما.» | Slightly brighter; the menu is opening. |
+| 12.0–18.0 | «ویجت را با وب‌سایت، پوسته، زبان و شفافیت دلخواه تنظیم کنید.» | Four beats, one per setting; do not rush. |
+| 18.0–24.0 | «آمار لحظه‌ای سایت را از صفحه اصلی گوشی ببینید؛ حتی بدون باز کردن اپلیکیشن.» | The key benefit; slow on «بدون باز کردن اپلیکیشن». |
+| 24.0–30.0 | «همین حالا از کافه‌بازار دریافت کنید. شاهین؛ تکیه‌گاه استراتژیک شما در فراز و فرود داده‌ها.» | Clear CTA, then the sign-off; calm close. |
 
 ## On-screen text
 
-| Time | Persian |
-| --- | --- |
-| 0.0–3.0 | پلتفرم شما\nبدون نقطه کور. |
-| 3.0–7.0 | داده زیاد است؛\nتصمیم سخت. |
-| 7.0–11.0 | ورود ساده،\nبا شماره موبایل. |
-| 11.0–18.0 | آمار زنده،\nروی صفحه اصلی. |
-| 18.0–27.0 | آنالیتیکس، سرعت و سئو؛\nیک مرجع واحد. |
-| 27.0–35.0 | بدون نقطه کور.\nاز کافه‌بازار نصب کنید. |
+| Time | Persian | English (for the EN cut) |
+| --- | --- | --- |
+| 0.0–3.0 | اپلیکیشن اندروید شاهین منتشر شد | The Shahin Android app is here. |
+| 3.0–7.0 | همان حساب کاربری، همه سرویس‌ها | Same account. Every service. |
+| 7.0–12.0 | تمام پنل، در جیب شما | The whole panel, in your pocket. |
+| 12.0–18.0 | وب‌سایت · پوسته · زبان · شفافیت | Website · Theme · Language · Transparency |
+| 18.0–24.0 | آمار لحظه‌ای روی صفحه اصلی | Live stats on your home screen. |
+| 24.0–30.0 | دریافت از کافه‌بازار\ncafebazaar.ir/app/live.shahin | Get it on Cafe Bazaar.\n`cafebazaar.ir/app/live.shahin` |
 
 ## Pronunciation
 
 - **شاهین** — shā-hin (one word, stress on the first syllable).
-- **آنالیتیکس** — “analytics”, as the product's service name.
-- **سئو** — “SEO”.
 - **کافه‌بازار** — “Cafe Bazaar”.
-- Keep a short pause after each sentence; the video is calm, not a radio ad.
-
-## Timing notes
-
-- The VO is ~75 words; at a calm pace it fits 35 seconds with 2–3 seconds of breathing room.
-- If the cut is 30 seconds, trim the problem beat to 3 seconds and the dashboard beat to 8.
-- Never speed up the VO to fit; cut words, not clarity.
+- **اپلیکیشن** — “application”; keep the formal «شما» register.
+- **ویجت** — “widget”; **پوسته** — “theme”; **شفافیت** — “transparency”.
 
 ## Copy rules
 
+- Formal «شما» everywhere; no «تو».
 - No hedging words: «شاید», «احتمالاً», «به نظر می‌رسد».
-- No emoji in data contexts.
-- Persian digits in Persian copy; Latin product names keep their Latin spelling.
+- No emoji in data contexts; the ⚡️ sign-off belongs to the caption below the video, not the
+  dashboard frames.
+- Do not say “همه امکانات” unless the menu shows them; say «همه سرویس‌ها و داشبوردها» only when the
+  menu is actually visible.
+- Do not mention in-app purchase; the Bazaar build sells nothing.
+
+## Timing
+
+The VO is ~65 words, which fits 30 seconds at a calm pace. If a line runs long, cut words — do not
+speed up the read or shorten the widget settings beats.

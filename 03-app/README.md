@@ -60,12 +60,25 @@ home-screen widget. Almost all product UI is the web dashboard inside a WebView.
 - Keystores, env files, CI config and build caches are excluded.
 - This source is **reference context**, not a release artifact.
 
-## What to show in the video
+## What to show in the video (issue 868)
 
-1. The app icon and first-run intro.
-2. Login with a phone number / one-time code (real web login).
-3. The dashboard on a phone: switch between Analytics, Performance and SEO.
-4. The home-screen widget with live/today/yesterday numbers.
-5. A language switch and a light/dark switch.
+Follow the five steps **in order**; the authoritative version is
+`04-video/issue-868-scenario.md`.
 
-Keep real UI as real screenshots; do not let a generative model redraw Persian UI text.
+1. Open the app; start on the screen it opens after sign-in.
+2. Open the side menu so every service and dashboard is visible.
+3. Go to «تنظیمات ویجت».
+4. Set each setting one by one: **وب‌سایت**، **پوسته** (پیش‌فرض سیستم / روشن / تاریک)، **زبان**
+   (پیش‌فرض سیستم / فارسی / English)، **میزان شفافیت پس‌زمینه**.
+5. Add the widget to the home screen; end on the home screen with the widget.
+
+**Recording rule.** Record the flow on a **demo/internal project**. No real customer domain,
+traffic number or phone number may appear. The PM's reference recording contains customer data and
+must not be reused. The login is **not** in this scenario; do not add a login shot.
+
+Keep real UI as real recordings/screenshots; do not let a generative model redraw Persian UI text.
+
+## Bazaar page
+
+The app is live at **<https://cafebazaar.ir/app/live.shahin>**. The video is published as an Aparat
+link on the Media tab; the full workflow is in `04-video/bazaar-listing.md`.

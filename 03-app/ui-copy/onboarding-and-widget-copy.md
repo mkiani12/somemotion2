@@ -49,6 +49,7 @@ Persian descriptions (verbatim):
 | `widget_setting` | Widget setting | تنظیمات ویجت |
 | `widget_add` | Add widget | افزودن ویجت |
 | `widget_unconfigured` | Not configured | تنظیم‌نشده |
+| `widget_section_website` | Website | وب‌سایت |
 | `widget_choose_website` | Choose website to show in widget: | وب‌سایتی را برای نمایش در ویجت انتخاب کنید: |
 | `widget_theme` | Theme | پوسته |
 | `widget_language` | Language | زبان |
@@ -56,6 +57,11 @@ Persian descriptions (verbatim):
 | `system` | System | پیش‌فرض سیستم |
 | `light` | Light | روشن |
 | `dark` | Dark | تاریک |
+| `persian` | Persian | فارسی |
+| `english` | English | English |
+
+> The issue-868 scenario uses these exact labels in this order: website → theme → language →
+> background transparency. Keep them verbatim on screen.
 
 ## Status / errors
 

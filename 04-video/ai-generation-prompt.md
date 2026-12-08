@@ -1,71 +1,148 @@
-# AI generation prompt — non-UI shots only
+# Ready-to-use prompt — Shahin Android launch (30 s)
 
-**Critical:** video models cannot render Persian UI text, logos or accurate dashboards. Generate
-only backgrounds, device mockups, abstract motion and (optionally) the mascot. Composite the real
-screenshots, logos and all text in post-production.
+Use this as the production brief for an AI-assisted motion video builder. It is written so a
+text-to-video tool, an image-to-video tool, or a human motion designer using AI can follow it.
 
-## Master prompt (paste into the tool)
+> **The UI must be real.** The five-step app flow cannot be generated: record it on a demo/internal
+> project first. AI is for the headline card, phone lighting, transitions, the widget landing and
+> the CTA overlay. Never let a model draw Persian UI text, a menu, a dashboard or a logo.
 
-> You are a senior motion designer making a 35-second product film for **Shahin**, a calm,
-> premium Persian-first web-analytics platform. Create a set of 16:9, 1920×1080, 30 fps clips with
-> a clean, modern SaaS aesthetic: deep neutral darks (`#191919`, `#202020`), soft off-whites
-> (`#FAFAFA`, `#FFFFFF`), a single warm brand orange accent (`#FF5C2F`), rounded cards, soft
-> shadows, subtle grain, no clutter. Motion is **calm and quick**: slow push-ins, soft
-> crossfades, gentle parallax, no rapid cuts, no flashy 3D, no lens flares, no glitch. The camera
-> moves slowly and deliberately. Lighting is soft and studio-like. Leave clean empty space for
-> UI screenshots and text to be added later.
+---
+
+## Master prompt (copy)
+
+> You are a senior motion designer producing a **30-second launch video** for **Shahin**, a
+> Persian-first web-analytics platform, for **Cafe Bazaar** and Telegram. The story is the app
+> itself: the full Shahin panel on your phone, with the home-screen widget as one feature.
 >
-> **Do not render any text, letters, numbers, UI, logos, icons, charts, people, hands or faces.**
-> No watermarks. No stock-footage look. No competitor branding. If the model tends to add text,
-> explicitly suppress it in the negative prompt.
+> **Deliverables**
+> - 1920×1080, 16:9, 30 fps, exactly **30.0 seconds** (hard cap; the internal issue allows at most
+>   30 s). An optional extended cut may run to **40 s**, but it is not the Bazaar cut.
+> - A **full Persian version** (Persian VO + Persian on-screen text) and a **full English version**
+>   (English VO + English text). Not a subtitle-only variant.
+> - 9:16 (1080×1920) and 1:1 (1080×1080) re-frames for other screens.
+> - Subtle, serious music bed under the VO; no vocals; no copyrighted track.
+>
+> **Five-step scenario (must follow in this exact order)**
+> 1. Open the Shahin app; start on the screen it opens after sign-in.
+> 2. Open the side menu; every service and dashboard is visible.
+> 3. Go to the widget settings («تنظیمات ویجت»).
+> 4. Set each setting, one by one: website (وب‌سایت), theme (پوسته: system/light/dark), language
+>    (زبان: system/Farsi/English), background transparency (میزان شفافیت پس‌زمینه).
+> 5. Add the widget to the phone home screen; end on the home screen with the widget.
+>
+> **Look and feel**
+> - Use the real Shahin palette: brand primary **#FF5C2F**; light `#FFFFFF`/`#FAFAFA`/`#F5F5F5`;
+>   dark `#191919`/`#202020`/`#3A3A3A`; text `#191919`/`#4D4D4D`/`#7C7C7C`; borders
+>   `#EEEEEE`/`#E0E0E0`; state success `#4CAF50`, error `#FF6666`, warning `#D56A32`, info
+>   `#5CADF9`.
+> - Persian type **IRANSansX**, Latin **Roboto**; headings 500, body 400, display numbers 600.
+>   Persian letter-spacing 0; RTL.
+> - Premium, calm, modern; **restrained hype**. Slow push-ins, soft crossfades, gentle parallax.
+>   No rapid cuts, no glitch, no lens flares, no 3D logo distortion.
+> - Match the approved Telegram card: headline **«اپلیکیشن اندروید شاهین منتشر شد»** and CTA
+>   **«دریافت از کافه‌بازار»**.
+>
+> **Story beats and timing (30.0 s)**
+> 1. 0–3 s — Headline card: app icon + «اپلیکیشن اندروید شاهین منتشر شد»; a soft orange sweep.
+> 2. 3–7 s — App opens on the post-sign-in dashboard; the same account is visible; text «همان
+>    حساب کاربری، همه سرویس‌ها».
+> 3. 7–12 s — The side menu opens and scrolls: Analytics, Performance, Search Console, SEO,
+>    Project Management, Support; text «تمام پنل، در جیب شما».
+> 4. 12–18 s — Widget settings: website → theme → language → transparency, one beat each; text
+>    «وب‌سایت · پوسته · زبان · شفافیت».
+> 5. 18–24 s — Add the widget; it lands on the home screen; the app closes; live/today/yesterday
+>    numbers tick; text «آمار لحظه‌ای روی صفحه اصلی».
+> 6. 24–30 s — Stay on the home screen with the widget; CTA overlay «دریافت از کافه‌بازار» +
+>    `cafebazaar.ir/app/live.shahin`; logo small in a corner.
+>
+> **Persian VO**
+> 1. «اپلیکیشن اندروید شاهین منتشر شد.»
+> 2. «با همان حساب کاربری، به همه سرویس‌ها دسترسی دارید.»
+> 3. «تمام داشبوردهای پنل، روی گوشی شما.»
+> 4. «ویجت را با وب‌سایت، پوسته، زبان و شفافیت دلخواه تنظیم کنید.»
+> 5. «آمار لحظه‌ای سایت را از صفحه اصلی گوشی ببینید؛ حتی بدون باز کردن اپلیکیشن.»
+> 6. «همین حالا از کافه‌بازار دریافت کنید. شاهین؛ تکیه‌گاه استراتژیک شما در فراز و فرود داده‌ها.»
+>
+> **English VO**
+> 1. The Shahin Android app is here.
+> 2. Sign in with the same account and reach every service.
+> 3. Every dashboard in the panel, on your phone.
+> 4. Set the widget's website, theme, language and transparency.
+> 5. See live site stats on your home screen — even without opening the app.
+> 6. Get it on Cafe Bazaar. Shahin: your strategic anchor through the ups and downs of data.
+>
+> **Hard rules**
+> - Use only features that exist in the real app/screenshots. Do not include demo-only boxes.
+> - No real customer domain, traffic number, phone number or personal data. Record on a demo
+>   project.
+> - No in-app purchase, price, checkout or store-billing flow. The Bazaar build sells nothing.
+> - No native session replay, notifications or other feature the app does not have.
+> - No competitor names or logos; no client logos; no AI-tool logos.
+> - Never generate Persian UI text; composite the real recording and set text in post.
+> - The final file must be approved by the PM before publishing (issue 868 DoD).
+>
+> **Motion reference**
+> Study the pacing and polish of `https://github.com/mexicat/pdoom-video` as a quality reference
+> (energy, typography, transitions), but keep Shahin's calm, serious business tone. Do not copy
+> its content, colors or branding.
+>
+> **Music**
+> A minimal, warm, modern bed at ~90–100 BPM, low under the VO; one soft impact on the headline and
+> one on the widget reveal; a warm resolve on the CTA. Serious, no vocals, no jingle.
 
-## Shot prompts
+---
 
-1. **Dark hero background (0–3 s).** A deep charcoal studio space with a very soft orange glow
-   sweeping from the right; a faint grid of rounded card shapes in the far background, out of
-   focus. Slow push-in. No text, no UI, no logo.
-2. **Problem texture (3–7 s).** Abstract, slightly chaotic field of blurred neutral rectangles and
-   thin lines, desaturated, with a single orange thread cutting through; a quick 3-frame stutter
-   then calm. No numbers, no charts, no text.
-3. **Phone reveal (7–11 s).** A premium dark phone mockup rising from the bottom against a soft
-   gradient; screen is pure black/empty (the real login screenshot is composited later). Soft
-   rim light, subtle reflection. No UI on the screen.
-4. **Home screen (11–18 s).** A clean phone home-screen mockup with a soft neutral wallpaper and
-   empty rounded widget slots (the real widget is composited later). Gentle parallax; the phone
-   tilts slightly. No icons, no text.
-5. **Dashboard stage (18–27 s).** A minimal device/desk stage with soft light and shallow depth
-   of field; empty phone/tablet surfaces for real dashboard screenshots. Slow lateral drift.
-6. **End card (27–35 s).** A calm dark-to-warm gradient with a subtle brand pattern at 8–12%
-   opacity and empty space for the logo, promise and CTA. A thin orange line draws in. No text,
-   no logo.
+## Caption alignment
+
+The approved caption that will sit below the video is in `pm-caption.md`. The video must match its
+five claims, in this order:
+
+1. The Shahin Android app is here.
+2. Every service and dashboard, with the same account, on the phone.
+3. No desk needed — anytime, anywhere.
+4. The widget shows live stats even without opening the app.
+5. Get it on Cafe Bazaar; then the sign-off and `@shahin_analytics`.
+
+Do not add a claim the caption does not make, and do not omit one it does.
+
+## Per-shot generation prompts (graphics only)
+
+1. **Headline card background.** Deep neutral studio space (`#191919` → `#202020`), a soft orange
+   (#FF5C2F) glow sweeping from the right, a faint rounded-card grid out of focus. Slow push-in.
+   No text, no UI, no logo.
+2. **Phone-stage background.** Premium dark surface with a soft gradient and a gentle rim light;
+   empty phone mockup rising from the bottom. Screen is empty (the real recording is composited).
+   No UI, no text.
+3. **Menu transition.** A translucent dark panel sliding over the dashboard with a 200 ms
+   crossfade; soft shadow; no text.
+4. **Settings beats.** Four clean close-up surfaces with soft depth of field, each ready for a real
+   settings screenshot; subtle parallax. No text.
+5. **Widget landing.** A soft 3D phone home-screen surface; a rounded widget slot appears with a
+   gentle scale/opacity settle; small orange accent. No icons, no text.
+6. **CTA background.** Dark-to-warm gradient with the brand pattern at 8–12% opacity; a thin orange
+   line draws in; empty space for the CTA text. No text, no logo.
 
 ## Negative prompt
 
-> text, letters, numbers, Persian/Arabic script, UI, dashboard, charts, tables, logos, icons,
+> text, Persian/Arabic script, UI, dashboard, menu, settings, charts, numbers, logos, icons,
 > watermarks, people, hands, faces, stock photography, lens flare, glitch, fast cuts, strobe,
-> neon, cyberpunk, 3D render artifacts, distorted geometry, extra fingers, low resolution,
-> compression artifacts, competitor brands, price tags, shopping carts, buy buttons.
-
-## Mascot prompt (optional, end card or intro)
-
-> A soft-3D, Pixar-inspired friendly male analyst character, about 27, slim, light warm skin,
-> dark-brown slightly tousled hair with one strand over the forehead, round black glasses, dark
-> brown eyes, gentle shy smile, clean-shaven, wearing a black hoodie with **no logo** and dark
-> blue jeans. Full-length, natural posture, frontal or slightly low camera, soft studio light,
-> neutral dark background with a faint orange glow. Calm and precise, not goofy. No text, no logo,
-> no extra accessories.
-
-The owner can add the real logo on the chest in post; the model must not draw it.
+> neon, cyberpunk, 3D artifacts, distorted geometry, extra fingers, low resolution, compression
+> artifacts, competitor brands, price tags, shopping carts, buy buttons.
 
 ## Workflow
 
-1. Generate 5-second clips at 1920×1080, 30 fps, with a fixed seed for consistency.
-2. Import into the editor; place the real screenshots and device frames on top.
-3. Add the official logo SVG, Persian text, VO and captions in post.
-4. Grade to the brand palette; protect `#FF5C2F` from clipping.
-5. Export per `specs.md`; the Bazaar cut is uploaded to Aparat.
+1. Record the five steps on a demo/internal project; export at 2× the final resolution.
+2. Generate only the backgrounds/mockups above; pick the best take per shot.
+3. Composite the real recording into the phone frames; add the logo, text, VO and captions in
+   post. Do not let the model redraw the UI.
+4. Grade to the palette; protect `#FF5C2F`.
+5. Export the 16:9 master, 9:16 and 1:1 re-frames; the FA and EN versions.
+6. QA against `specs.md` and the issue-868 DoD; send to the PM for review.
 
-## Vertical variant
+## Not this video
 
-Reuse the same clips in a 1080×1920 frame; re-frame the camera prompts to “vertical 9:16, same
-subject, more headroom, keep the center clear for UI”. The 15-second cut uses shots 4, 5 and 6.
+The prompt you may have seen for the **Video Analytics dashboard** video (1:30+, “video events are
+auto-captured, no manual setup”) is a different brief. It lives in `prompt-video-dashboard.md`.
+Do not put the auto-capture claim into the 30-second app video: it is not part of the app launch
+scenario and would confuse the viewer.

@@ -4,7 +4,7 @@ This is the curated Android app source for the video-context pack. It is **not a
 release**: release signing, CI configuration, keystores and the licensed native fonts are omitted.
 
 For the app's feature truth, identity and what to show in the video, read
-[`03-app/README.md`](../../../README.md).
+[`03-app/README.md`](../../README.md).
 
 ## What is here
 

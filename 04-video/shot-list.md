@@ -1,30 +1,48 @@
 # Shot list — exact assets
 
-Use real screenshots for every UI frame. AI generation is only for backgrounds, device mockups,
-abstract motion and (optionally) the mascot.
+**Hybrid workflow:** record the real app on a demo/internal project for shots 2–5; use AI only for
+backgrounds, the phone mockup, transitions and the CTA overlay. Never generate Persian UI text.
 
-| # | Shot | Duration | Assets | Text | Transition |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Dark hero, slow push-in | 3.0 s | `03-app/screenshots/dash-shots/pages-dark-fa.webp`; `01-brand/logos/design-system/logo-fa-light.svg` (white/dark variant) | «پلتفرم شما / بدون نقطه کور.» | Fade in from black; orange light sweep |
-| 2 | Fragmented data montage → calm | 4.0 s | Two real UI fragments from `dash-shots/pages-light-fa.webp` and `seo-shots/queue-light-fa.webp`, blurred/desaturated | «داده زیاد است؛ تصمیم سخت.» | 3-frame staccato then hard cut |
-| 3 | Phone reveal → login | 4.0 s | Phone mockup (AI or design); real web login capture; launcher `03-app/icons/launcher/mipmap-xxxhdpi/logo_launcher.png` | «ورود ساده، با شماره موبایل.» | Phone rises, 280 ms decelerate |
-| 4 | Home screen widget | 7.0 s | `03-app/icons/widget_prev.jpg` (reference); rebuild at high res; widget logo `03-app/icons/logo_widget.png`; launcher icon | «آمار زنده، روی صفحه اصلی.» | Match cut to home screen; numbers tick |
-| 5 | Dashboard beats | 9.0 s | `dash-shots/pages-light-fa.webp` → `perf-shots/cwv-light-fa.webp` → `seo-shots/queue-light-fa.webp` → `feature-shots/replay-light-fa.webp` | «آنالیتیکس، سرعت و سئو؛ یک مرجع واحد.» | 200 ms crossfades; slow push-ins |
-| 6 | End card | 8.0 s | `01-brand/logos/design-system/logo-fa-dark.svg`; brand pattern at 8–12% opacity; orange brand line | «بدون نقطه کور.» + «از کافه‌بازار نصب کنید.» | Slow fade; logo settles |
+## The recording first
 
-## Optional insert shots
+Before generating anything, record the five-step scenario on a **demo or internal project**:
 
-- **Language/theme switch**: a 1.5 s beat on the dashboard switching FA→EN or light→dark; use
-  `pages-light-fa.webp` → `pages-dark-en.webp`. Add only if the cut runs 35 s.
-- **Mascot**: a soft-3D Shahin character in the end card or the intro; follow
-  `01-brand/product-personality.md` §7. Do not place it in data contexts.
-- **App icon on the home screen**: a clean home-screen mockup with the launcher icon and the
-  widget; no fake app names around it.
+1. App opens on the post-sign-in dashboard.
+2. Tap the menu; the side drawer opens; scroll slowly so every group is visible.
+3. Open «تنظیمات ویجت».
+4. Set website, theme (system/light/dark), language (system/FA/EN), background transparency, one
+   by one.
+5. Add the widget to the home screen; close the app; end on the home screen with the widget.
 
-## Asset rules
+**Do not use the PM's reference recording**: it contains real customer domains and a phone number.
+No real customer domain, traffic number or phone number may appear in the final video.
 
-- Light/dark and FA/EN variants exist for every dashboard; pick the variant that matches the
-  surrounding frame.
-- Keep one idea per shot; do not show a full dashboard with unreadable table text.
-- Real UI text must stay crisp; export screenshots at 2× the final pixel size before scaling.
-- Do not use `somemotion/guide/images/**` (real customer data) or any client logo.
+## Shot table
+
+| # | Time | Shot | Assets | Text |
+| --- | --- | --- | --- | --- |
+| 1 | 0.0–3.0 | Headline card | `03-app/icons/launcher/mipmap-xxxhdpi/logo_launcher.png`; `01-brand/logos/design-system/logo-fa-dark.svg`; brand pattern at 8–12% | «اپلیکیشن اندروید شاهین منتشر شد» |
+| 2 | 3.0–7.0 | App opens after sign-in | Screen recording (demo project); fallback dashboard frame `03-app/screenshots/dash-shots/pages-light-fa.webp` | «همان حساب کاربری، همه سرویس‌ها» |
+| 3 | 7.0–12.0 | Side menu opens | Screen recording of the menu; do not invent items. Real groups: Analytics (Visit, Realtime, Audience, Acquisition, Engagement, Specialized Analysis), Performance, Search Console, SEO, Project Management, Support. | «تمام پنل، در جیب شما» |
+| 4 | 12.0–18.0 | Widget settings | Screen recording of «تنظیمات ویجت»; labels: وب‌سایت، پوسته، زبان، میزان شفافیت پس‌زمینه. | «وب‌سایت · پوسته · زبان · شفافیت» |
+| 5 | 18.0–24.0 | Add widget / home screen | Screen recording of the add action and the home screen; `03-app/icons/widget_prev.jpg` as the visual reference; `03-app/icons/logo_widget.png`. | «آمار لحظه‌ای روی صفحه اصلی» |
+| 6 | 24.0–30.0 | Home screen + CTA | The same home-screen frame; CTA overlay; `01-brand/logos/design-system/logo-fa-dark.svg` small in a corner; Bazaar URL. | «دریافت از کافه‌بازار» + `cafebazaar.ir/app/live.shahin` |
+
+## Asset notes
+
+- The app icon is a raster; use the `xxxhdpi` version at 1080p.
+- The side menu and widget settings are **not** in the repo screenshots; they must be recorded from
+  the real app. The dashboard screenshots are fallbacks for the background, not a substitute for
+  the five steps.
+- The widget preview is a reference; rebuild the widget at high resolution or use a real
+  recording of the home screen.
+- Keep the UI at a readable scale: one setting per 1.5 s in shot 4; do not zoom into unreadable
+  table text.
+- The Bazaar build hides billing; do not show a billing entry in the menu.
+
+## Do not use
+
+- The PM's reference recording (customer data).
+- `somemotion/guide/images/**` (real customer data).
+- Client logos, competitor logos, AI-tool logos.
+- Any demo-only box that is not in the real product or the screenshots.

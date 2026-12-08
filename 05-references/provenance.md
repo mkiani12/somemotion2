@@ -20,7 +20,9 @@ deployment.
 | `03-app/ui-copy/` | `client-apps/android/app/src/main/res/values/strings.xml`, `values-fa/strings.xml` |
 | `03-app/screenshots/` | `apps/front-office/public/images/{dash-shots,feature-shots,perf-shots,seo-shots,sr-shots}`, `apps/front-office/app/assets/images/*.svg` |
 | `03-app/icons/` | `client-apps/android/app/src/main/res/drawable/`, `app/src/prod/res/mipmap-*`, `app/src/main/assets/` |
-| `04-video/bazaar-listing.md` | Cafe Bazaar developer docs (see `bazaar-sources.md`) |
+| `04-video/issue-868-scenario.md` | Internal tracking issue 868 (Shahin platform, sprint 44); the scenario and DoD are reproduced without the internal GitLab URL. |
+| `04-video/pm-caption.md` | Owner/PM-provided launch caption and the live Bazaar/Telegram links. |
+| `04-video/bazaar-listing.md` | Cafe Bazaar developer docs (see `bazaar-sources.md`) and the live app page. |
 
 ## Deliberately excluded
 

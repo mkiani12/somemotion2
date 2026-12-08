@@ -1,16 +1,17 @@
-# Storyboard — 15 s vertical cut (9:16)
+# Storyboard — 15 s social cut (9:16 or 1:1)
 
-Three beats for social/Reels. Same message, faster.
+An optional short cut for Reels/TikTok/Telegram. It is **not** the issue-868 deliverable; the
+30-second master is. Use it only after the 30 s cut is approved.
 
 | # | Time | Visual | On-screen text (FA / EN) | Voiceover (FA) |
 | --- | --- | --- | --- | --- |
-| 1 | 0.0–3.0 | Dark phone home screen; the Shahin widget is the hero. The realtime number ticks up. | «آمار زنده، روی صفحه اصلی.» / “Live stats on your home screen.” | «آمار زنده، روی صفحه اصلی.» |
-| 2 | 3.0–9.0 | Three quick phone beats: Pages → Performance → SEO. Each 2 s, real screenshots. | «آنالیتیکس، سرعت و سئو؛ یک مرجع واحد.» / “One source of truth.” | «آنالیتیکس، سرعت و سئو؛ یک مرجع واحد.» |
-| 3 | 9.0–15.0 | End card: logo, promise, Bazaar CTA. | «بدون نقطه کور.» + «از کافه‌بازار نصب کنید» / “No blind spots. Get it on Cafe Bazaar.” | «با شاهین، پلتفرم شما نقطه کوری نخواهد داشت. از کافه‌بازار نصب کنید.» |
+| 1 | 0.0–4.0 | The app opens on the post-sign-in dashboard; the side menu flashes open, showing the full panel. | «تمام پنل، در جیب شما» / “The whole panel, in your pocket.” | «تمام پنل شاهین، روی گوشی شما.» |
+| 2 | 4.0–10.0 | Widget settings → widget lands on the home screen; app closed; live numbers tick. | «آمار لحظه‌ای، بدون باز کردن اپلیکیشن» / “Live stats, without opening the app.” | «آمار لحظه‌ای، روی صفحه اصلی؛ بدون باز کردن اپلیکیشن.» |
+| 3 | 10.0–15.0 | Home screen with the widget; CTA overlay. | «دریافت از کافه‌بازار» + URL / “Get it on Cafe Bazaar.” | «همین حالا از کافه‌بازار دریافت کنید.» |
 
 ## Notes
 
-- The widget is the first frame: it is the most “native app” moment and works without a login shot.
-- Keep the dashboard beats to one KPI row or one chart each; vertical crops must remain readable.
-- End card: logo at 20% width, promise at 32–40 px, CTA at 28–32 px.
-- Safe areas: keep text 10% away from the top and bottom (platform UI).
+- Keep the widget as the hero; it is the most native and memorable moment.
+- No login shot; the scenario starts after sign-in.
+- No real customer data; use a demo project.
+- The 30 s master is the source of truth for the five-step order; this cut may compress steps 1–2.
